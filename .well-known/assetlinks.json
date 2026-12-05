@@ -60,5 +60,17 @@
                                                         "7D:44:66:67:B2:05:E7:A8:CA:8B:3E:2E:08:D6:8F:FB:98:8B:9E:C2:38:82:57:49:FF:92:29:F0:FC:E5:6C:7D"
                                                     ]
                    }
+    },
+    {
+        "relation":  [
+                         "delegate_permission/common.handle_all_urls"
+                     ],
+        "target":  {
+                       "namespace":  "android_app",
+                       "package_name":  "io.github.abuelkher3344_del.zenbrickbreaker",
+                       "sha256_cert_fingerprints":  [
+                                                        "0C:84:89:02:64:42:40:43:AD:38:DE:89:D7:07:B4:9E:E6:48:95:27:DC:29:07:C8:B0:D5:61:0A:16:60:6F:92"
+                                                    ]
+                   }
     }
 ]
