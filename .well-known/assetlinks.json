@@ -6,7 +6,8 @@
       "package_name": "io.github.abuelkher3344_del.twa",
       "sha256_cert_fingerprints": [
         "E1:BF:9D:3A:E9:7B:24:DA:64:40:82:7E:D0:1C:9B:1D:4B:C4:D9:B1:EE:8C:2A:95:25:94:19:E9:05:DC:2E:2F",
-        "9D:21:85:60:B1:DF:82:C0:43:B5:2B:48:4F:25:56:52:71:07:30:9A:99:BD:78:F7:20:DF:C4:63:46:00:C9:15"
+        "9D:21:85:60:B1:DF:82:C0:43:B5:2B:48:4F:25:56:52:71:07:30:9A:99:BD:78:F7:20:DF:C4:63:46:00:C9:15",
+        "B0:B3:03:7B:0C:43:AA:14:30:7C:12:17:CA:35:EA:1E:A8:25:B2:82:A2:76:DF:77:1B:5A:EC:6A:7C:6A:F3:73"
       ]
     }
   },
@@ -17,6 +18,26 @@
       "package_name": "io.github.abuelkher3344_del.smartstudycompanion",
       "sha256_cert_fingerprints": [
         "C8:FC:2E:C3:87:38:96:0F:DB:8D:17:69:33:9B:3B:41:BF:F6:E4:8F:C1:7A:26:2F:C4:2B:ED:D1:28:0A:62:24"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.abuelkher3344_del.masarpro",
+      "sha256_cert_fingerprints": [
+        "F9:C7:AC:9F:36:EF:97:43:1B:84:DA:54:77:C2:CB:A1:74:80:B5:C2:66:2C:64:0B:70:52:D9:61:C5:E3:73:B8"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.abuelkher3344_del.madarstudio",
+      "sha256_cert_fingerprints": [
+        "1A:48:02:12:83:15:4E:0D:26:A7:51:FC:C4:0A:01:3D:F2:2B:41:EB:E0:F2:BD:FD:38:64:A1:6E:21:A2:9C:66"
       ]
     }
   }
