@@ -72,5 +72,17 @@
                                                         "0C:84:89:02:64:42:40:43:AD:38:DE:89:D7:07:B4:9E:E6:48:95:27:DC:29:07:C8:B0:D5:61:0A:16:60:6F:92"
                                                     ]
                    }
+    },
+    {
+        "relation":  [
+                         "delegate_permission/common.handle_all_urls"
+                     ],
+        "target":  {
+                       "namespace":  "android_app",
+                       "package_name":  "io.github.abuelkher3344_del.crystalsortpro",
+                       "sha256_cert_fingerprints":  [
+                                                        "90:88:58:20:5F:92:25:9B:22:3B:8C:2F:0E:7B:3F:E1:B4:54:19:50:B1:8E:60:96:DA:6B:D2:4E:95:48:F4:05"
+                                                    ]
+                   }
     }
 ]
