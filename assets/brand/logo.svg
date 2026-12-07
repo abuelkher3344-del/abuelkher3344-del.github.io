@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#132238"/>
+      <stop offset="100%" stop-color="#0B1324"/>
+    </linearGradient>
+    <linearGradient id="emeraldGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#D4AF37" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Rounded Squircle Base -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)" stroke="url(#emeraldGold)" stroke-width="8"/>
+  <rect x="34" y="34" width="444" height="444" rx="96" fill="url(#glow)" stroke="#334155" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Outer Geometric Octagon / Islamic-Tech Star Ring -->
+  <polygon points="256,74 385,127 438,256 385,385 256,438 127,385 74,256 127,127" fill="none" stroke="url(#emeraldGold)" stroke-width="6" stroke-opacity="0.55" stroke-linejoin="round"/>
+  <!-- Inner Precision Hex Core -->
+  <polygon points="256,112 378,182 378,322 256,392 134,322 134,182" fill="#0F172A" fill-opacity="0.72" stroke="url(#emeraldGold)" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Stylized Geometric 'A' + Tech Circuit Spire -->
+  <path d="M256 156 L332 332 L292 332 L276 292 L236 292 L220 332 L180 332 Z" fill="url(#emeraldGold)"/>
+  <polygon points="256,204 271,260 241,260" fill="#0F172A"/>
+  <!-- Gold Orbit / Tech Node Accent -->
+  <circle cx="256" cy="128" r="11" fill="url(#goldAccent)"/>
+  <circle cx="378" cy="182" r="7" fill="#34D399"/>
+  <circle cx="134" cy="182" r="7" fill="#34D399"/>
+  <circle cx="378" cy="322" r="7" fill="#D4AF37"/>
+  <circle cx="134" cy="322" r="7" fill="#D4AF37"/>
+  <rect x="216" y="352" width="80" height="8" rx="4" fill="url(#goldAccent)"/>
+</svg>

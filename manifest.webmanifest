@@ -1,0 +1,24 @@
+{
+  "name": "أبو الخير للتقنية — Abuelkher Tech",
+  "short_name": "أبو الخير للتقنية",
+  "description": "البوابة الرسمية للمطور محمود أبو الخير — 16+ تطبيقاً ومنصة عربية لأندرويد والويب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#080d1a",
+  "theme_color": "#080d1a",
+  "icons": [
+    {
+      "src": "assets/brand/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
