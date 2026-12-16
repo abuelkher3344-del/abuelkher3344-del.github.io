@@ -257,5 +257,29 @@
         "F5:B7:61:D0:33:DC:FC:D7:D2:CB:4B:A0:53:E7:89:0D:2F:99:8B:34:1D:A4:13:8D:73:0E:AD:F9:2C:42:7F:06"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.abuelkher3344_del.workconnect",
+      "sha256_cert_fingerprints": [
+        "A5:FC:06:FD:5A:B5:3F:D2:E9:47:3F:1C:14:9A:1D:F1:13:7E:32:2D:68:9F:C9:02:AB:05:9A:3E:D7:99:7C:8E"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.abuelkher3344_del.mujamma_alminasat",
+      "sha256_cert_fingerprints": [
+        "DF:55:5B:8E:83:BF:93:E5:C7:65:4A:C0:BB:2E:8A:A4:7B:6E:F9:84:93:9D:BE:1B:22:5F:9A:4A:27:46:73:34"
+      ]
+    }
   }
 ]
