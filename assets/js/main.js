@@ -72,11 +72,11 @@
   }
 
   const ICONS = {
-    external: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
-    info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
-    play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.97 1.97 0 0 1-.61-1.436V3.25c0-.56.234-1.073.61-1.436zm11.27 11.27l2.927 2.927-11.22 6.384 8.293-9.31zm3.95-1.158l2.548 1.45c.83.472.83 1.676 0 2.148l-2.548 1.45-3.178-3.178 3.178-1.87zM6.587 1.605l11.22 6.384-2.927 2.927-8.293-9.31z"/></svg>',
-    order: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
-    cart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'
+    external: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+    info: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+    play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.97 1.97 0 0 1-.61-1.436V3.25c0-.56.234-1.073.61-1.436zm11.27 11.27l2.927 2.927-11.22 6.384 8.293-9.31zm3.95-1.158l2.548 1.45c.83.472.83 1.676 0 2.148l-2.548 1.45-3.178-3.178 3.178-1.87zM6.587 1.605l11.22 6.384-2.927 2.927-8.293-9.31z"/></svg>',
+    order: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+    cart: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'
   };
 
   // 3. Hub & Spoke Encyclopedia Renderer & Interactive Filtering (Home Page)
@@ -107,63 +107,136 @@
     function buildActionsHtml(item, isModal) {
       const btns = [];
 
-      if (!isModal) {
+      if (isModal) {
+        if (item.detailUrl) {
+          btns.push(
+            '<a class="btn btn-secondary" href="' + escapeHtml(item.detailUrl) + '">' +
+              ICONS.info + ' صفحة الشرح والصور الكاملة' +
+            '</a>'
+          );
+        }
+        if (item.section === 'commercial') {
+          if (item.demoUrl) {
+            btns.push(
+              '<a class="btn btn-secondary" href="' + escapeHtml(item.demoUrl) + '" target="_blank" rel="noopener noreferrer">' +
+                ICONS.external + ' معاينة / تجربة Demo' +
+              '</a>'
+            );
+          }
+          btns.push(
+            '<button class="btn btn-commercial" type="button" data-order-app="' + escapeHtml(item.name) + '">' +
+              ICONS.cart + ' اطلب النسخة الكاملة / كود التفعيل' +
+            '</button>'
+          );
+        } else if (item.section === 'free') {
+          if (item.playUrl) {
+            btns.push(
+              '<a class="btn btn-play" href="' + escapeHtml(item.playUrl) + '" target="_blank" rel="noopener noreferrer">' +
+                ICONS.play + ' تحميل رسمي من Google Play' +
+              '</a>'
+            );
+          }
+          if (item.webUrl) {
+            btns.push(
+              '<a class="btn btn-primary" href="' + escapeHtml(item.webUrl) + '" target="_blank" rel="noopener noreferrer">' +
+                ICONS.external + ' ' + escapeHtml(item.webLabel || 'معاينة / فتح مباشر') +
+              '</a>'
+            );
+          }
+        } else {
+          if (item.webUrl) {
+            btns.push(
+              '<a class="btn btn-primary" href="' + escapeHtml(item.webUrl) + '" target="_blank" rel="noopener noreferrer">' +
+                ICONS.external + ' ' + escapeHtml(item.webLabel || 'زيارة الموقع') +
+              '</a>'
+            );
+          } else {
+            btns.push('<span class="btn btn-disabled">قريباً — قيد التجهيز</span>');
+          }
+        }
+        return btns.join('');
+      }
+
+      // تخطيط البطاقات المضغوط والمتناسق بدون قص النصوص
+      if (item.section === 'commercial') {
+        if (item.demoUrl) {
+          btns.push(
+            '<a class="btn btn-secondary btn-sm" href="' + escapeHtml(item.demoUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              ICONS.external + ' معاينة / تجربة Demo' +
+            '</a>'
+          );
+          btns.push(
+            '<button class="btn btn-secondary btn-sm" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
+              ICONS.info + ' تفاصيل وإمكانيات' +
+            '</button>'
+          );
+          btns.push(
+            '<button class="btn btn-commercial btn-sm full-width" type="button" data-order-app="' + escapeHtml(item.name) + '">' +
+              ICONS.cart + ' اطلب النسخة الكاملة / كود التفعيل' +
+            '</button>'
+          );
+        } else {
+          btns.push(
+            '<button class="btn btn-secondary btn-sm" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
+              ICONS.info + ' تفاصيل وإمكانيات' +
+            '</button>'
+          );
+          btns.push(
+            '<button class="btn btn-commercial btn-sm" type="button" data-order-app="' + escapeHtml(item.name) + '">' +
+              ICONS.cart + ' اطلب النسخة الكاملة / كود التفعيل' +
+            '</button>'
+          );
+        }
+      } else if (item.section === 'free') {
+        if (item.playUrl && item.webUrl) {
+          btns.push(
+            '<a class="btn btn-play btn-sm" href="' + escapeHtml(item.playUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              ICONS.play + ' تحميل رسمي من Google Play' +
+            '</a>'
+          );
+          btns.push(
+            '<a class="btn btn-primary btn-sm" href="' + escapeHtml(item.webUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              ICONS.external + ' ' + escapeHtml(item.webLabel || 'معاينة / فتح مباشر') +
+            '</a>'
+          );
+          btns.push(
+            '<button class="btn btn-secondary btn-sm full-width btn-detail-subtle" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
+              ICONS.info + ' تفاصيل وإمكانيات' +
+            '</button>'
+          );
+        } else if (item.webUrl) {
+          btns.push(
+            '<a class="btn btn-primary btn-sm" href="' + escapeHtml(item.webUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              ICONS.external + ' ' + escapeHtml(item.webLabel || 'معاينة / فتح مباشر') +
+            '</a>'
+          );
+          btns.push(
+            '<button class="btn btn-secondary btn-sm" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
+              ICONS.info + ' تفاصيل وإمكانيات' +
+            '</button>'
+          );
+        } else {
+          btns.push(
+            '<button class="btn btn-secondary btn-sm full-width" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
+              ICONS.info + ' تفاصيل وإمكانيات' +
+            '</button>'
+          );
+        }
+      } else {
+        if (item.webUrl) {
+          btns.push(
+            '<a class="btn btn-primary btn-sm" href="' + escapeHtml(item.webUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              ICONS.external + ' ' + escapeHtml(item.webLabel || 'زيارة الموقع') +
+            '</a>'
+          );
+        } else {
+          btns.push('<span class="btn btn-disabled btn-sm">قريباً — قيد التجهيز</span>');
+        }
         btns.push(
           '<button class="btn btn-secondary btn-sm" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
             ICONS.info + ' تفاصيل وإمكانيات' +
           '</button>'
         );
-      } else if (item.detailUrl) {
-        btns.push(
-          '<a class="btn btn-secondary" href="' + escapeHtml(item.detailUrl) + '">' +
-            ICONS.info + ' صفحة الشرح والصور الكاملة' +
-          '</a>'
-        );
-      }
-
-      if (item.section === 'commercial') {
-        // المسار التجاري والرقابي: يمنع أي تحميل مباشر لـ .aab أو النسخة الكاملة
-        if (item.demoUrl) {
-          btns.push(
-            '<a class="btn btn-secondary' + (isModal ? '' : ' btn-sm') + '" href="' + escapeHtml(item.demoUrl) + '" target="_blank" rel="noopener noreferrer">' +
-              ICONS.external + ' معاينة / تجربة Demo' +
-            '</a>'
-          );
-        }
-        btns.push(
-          '<button class="btn btn-commercial' + (isModal ? '' : ' btn-sm full-width') + '" type="button" data-order-app="' + escapeHtml(item.name) + '">' +
-            ICONS.cart + ' اطلب النسخة الكاملة / كود التفعيل' +
-          '</button>'
-        );
-      } else if (item.section === 'free') {
-        // المسار المجاني المفتوح: بدون أي أزرار شراء أو أكواد تفعيل
-        if (item.playUrl) {
-          btns.push(
-            '<a class="btn btn-play' + (isModal ? '' : ' btn-sm') + '" href="' + escapeHtml(item.playUrl) + '" target="_blank" rel="noopener noreferrer">' +
-              ICONS.play + ' تحميل رسمي من Google Play' +
-            '</a>'
-          );
-        }
-        if (item.webUrl) {
-          btns.push(
-            '<a class="btn btn-primary' + (isModal ? '' : ' btn-sm' + (item.playUrl ? ' full-width' : '')) + '" href="' + escapeHtml(item.webUrl) + '" target="_blank" rel="noopener noreferrer">' +
-              ICONS.external + ' ' + escapeHtml(item.webLabel || 'معاينة / فتح مباشر') +
-            '</a>'
-          );
-        }
-      } else {
-        // قسم مواقع وأدوات المنظومة
-        if (item.webUrl) {
-          btns.push(
-            '<a class="btn btn-primary' + (isModal ? '' : ' btn-sm') + '" href="' + escapeHtml(item.webUrl) + '" target="_blank" rel="noopener noreferrer">' +
-              ICONS.external + ' ' + escapeHtml(item.webLabel || 'زيارة الموقع') +
-            '</a>'
-          );
-        } else {
-          btns.push(
-            '<span class="btn btn-disabled' + (isModal ? '' : ' btn-sm') + '">قريباً — قيد التجهيز</span>'
-          );
-        }
       }
 
       return btns.join('');
@@ -182,16 +255,34 @@
         (item.runModes || []).join(' ')
       ].join(' ');
 
-      const modesHtml = (item.runModes || [])
-        .map(function (m) { return '<span class="mode-chip">' + escapeHtml(m) + '</span>'; })
-        .join('');
+      const badgeParts = [];
+      badgeParts.push('<span class="status-pill ' + escapeHtml(item.statusType) + '">' + escapeHtml(item.statusLabel) + '</span>');
+
+      if (item.statusType === 'free' && String(item.statusLabel || '').indexOf('مجاني') === -1) {
+        badgeParts.push('<span class="badge-chip badge-free">مجاني</span>');
+      }
+      if (item.demoUrl) {
+        badgeParts.push('<span class="badge-chip badge-demo">Demo</span>');
+      }
+      if (item.playUrl) {
+        badgeParts.push('<span class="badge-chip badge-play">Google Play</span>');
+      }
+
+      (item.runModes || []).forEach(function (m) {
+        const isUsb = String(m).indexOf('USB') !== -1;
+        badgeParts.push(
+          '<span class="' + (isUsb ? 'badge-chip badge-usb' : 'mode-chip') + '">' +
+            escapeHtml(m) +
+          '</span>'
+        );
+      });
 
       const cardCls = 'app-card' + (item.section === 'commercial' ? ' card-commercial' : '');
 
       return (
-        '<article class="' + cardCls + '" data-id="' + escapeHtml(item.id) + '" data-section="' + escapeHtml(item.section) + '" data-filters="' + escapeHtml((item.filters || []).join(',')) + '" data-search="' + escapeHtml(searchText) + '">' +
+        '<article id="card-' + escapeHtml(item.id) + '" class="' + cardCls + '" data-id="' + escapeHtml(item.id) + '" data-section="' + escapeHtml(item.section) + '" data-filters="' + escapeHtml((item.filters || []).join(',')) + '" data-search="' + escapeHtml(searchText) + '">' +
           '<div class="app-card-head">' +
-            '<img class="app-icon" src="' + escapeHtml(item.icon) + '" alt="أيقونة ' + escapeHtml(item.name) + '" loading="lazy" width="64" height="64">' +
+            '<img class="app-icon" src="' + escapeHtml(item.icon) + '" alt="أيقونة ' + escapeHtml(item.name) + '" loading="lazy" width="44" height="44">' +
             '<div class="app-title-group">' +
               '<h3 class="app-title">' + escapeHtml(item.name) + '</h3>' +
               '<div class="app-meta-row">' +
@@ -200,12 +291,8 @@
               '</div>' +
             '</div>' +
           '</div>' +
-          '<div class="app-status-row">' +
-            '<span class="status-pill ' + escapeHtml(item.statusType) + '">' + escapeHtml(item.statusLabel) + '</span>' +
-            (item.trackBadge ? '<span class="track-mini-tag">' + escapeHtml(item.trackBadge) + '</span>' : '') +
-          '</div>' +
+          '<div class="app-badges-strip" aria-label="الحالة وطريقة التشغيل">' + badgeParts.join('') + '</div>' +
           '<p class="app-desc">' + escapeHtml(item.shortDesc) + '</p>' +
-          '<div class="run-modes-row" aria-label="طريقة التشغيل">' + modesHtml + '</div>' +
           '<div class="app-card-actions">' + buildActionsHtml(item, false) + '</div>' +
         '</article>'
       );
@@ -350,6 +437,81 @@
     }
 
     applyFilter();
+
+    // Side Dock: Direct Card Jump with auto filter reset & highlight pulse
+    document.addEventListener('click', function (e) {
+      const jumpTrigger = e.target.closest('[data-jump-card]');
+      if (!jumpTrigger) return;
+      const targetId = jumpTrigger.getAttribute('data-jump-card');
+      const cardEl = targetId ? document.getElementById('card-' + targetId) : null;
+      if (!cardEl) return;
+
+      e.preventDefault();
+      if (cardEl.style.display === 'none' || activeFilter !== 'all' || (searchInput && searchInput.value.trim() !== '')) {
+        if (searchInput) searchInput.value = '';
+        activeFilter = 'all';
+        filterButtons.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+        });
+        applyFilter();
+      }
+
+      cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      try {
+        history.replaceState(null, '', '#card-' + targetId);
+      } catch (err) {}
+
+      cardEl.classList.remove('card-highlight-pulse');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('card-highlight-pulse');
+      setTimeout(function () {
+        cardEl.classList.remove('card-highlight-pulse');
+      }, 1850);
+    });
+
+    // Side Dock & Mobile Bar: ScrollSpy for section links
+    const spyLinks = Array.from(document.querySelectorAll('[data-spy-target]'));
+    const spySectionIds = ['top', 'websites', 'free-apps', 'commercial-apps'];
+    const spySections = spySectionIds
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+
+    function setActiveSpy(id) {
+      spyLinks.forEach(function (link) {
+        link.classList.toggle('active', link.getAttribute('data-spy-target') === id);
+      });
+    }
+
+    if (spyLinks.length > 0 && spySections.length > 0) {
+      if ('IntersectionObserver' in window) {
+        const visibleMap = {};
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visibleMap[entry.target.id] = entry.isIntersecting ? entry.intersectionRatio : 0;
+          });
+          let bestId = '';
+          let bestScore = 0;
+          spySectionIds.forEach(function (id) {
+            const score = visibleMap[id] || 0;
+            if (score > bestScore) {
+              bestScore = score;
+              bestId = id;
+            }
+          });
+          if (bestId) setActiveSpy(bestId);
+        }, {
+          rootMargin: '-18% 0px -55% 0px',
+          threshold: [0, 0.15, 0.35, 0.6]
+        });
+        spySections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      window.addEventListener('scroll', function () {
+        if (window.scrollY < 140) {
+          setActiveSpy('top');
+        }
+      }, { passive: true });
+    }
 
     // 4. Encyclopedic Details Modal
     const modalBackdrop = document.getElementById('encyclopediaModal');
