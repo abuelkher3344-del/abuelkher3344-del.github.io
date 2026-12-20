@@ -2485,6 +2485,50 @@ button, input {
   background: linear-gradient(135deg, #2d88ff 0%, #1877f2 100%);
 }
 
+.platform-x {
+  --brand-color: #111827;
+  --brand-tint: rgba(248, 250, 252, 0.42);
+}
+[data-theme="light"] .platform-x {
+  --brand-tint: rgba(15, 23, 42, 0.4);
+}
+.platform-x .platform-logo-badge {
+  background: #0b0f17;
+  color: #ffffff;
+  border: 1px solid rgba(248, 250, 252, 0.24);
+}
+.platform-x .platform-open-btn:hover {
+  background: #0b0f17;
+  border-color: rgba(248, 250, 252, 0.55);
+  color: #ffffff;
+}
+
+.platform-whatsapp {
+  --brand-color: #25D366;
+  --brand-tint: rgba(37, 211, 102, 0.5);
+}
+.platform-whatsapp .platform-logo-badge {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+}
+
+.platform-threads {
+  --brand-color: #18181b;
+  --brand-tint: rgba(226, 232, 240, 0.42);
+}
+[data-theme="light"] .platform-threads {
+  --brand-tint: rgba(15, 23, 42, 0.4);
+}
+.platform-threads .platform-logo-badge {
+  background: linear-gradient(135deg, #18181b 0%, #09090b 100%);
+  color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.24);
+}
+.platform-threads .platform-open-btn:hover {
+  background: #18181b;
+  border-color: rgba(226, 232, 240, 0.55);
+  color: #ffffff;
+}
+
 /* قسم المنصات داخل الفوتر */
 .footer-platforms {
   padding: 22px 0;
@@ -2578,6 +2622,9 @@ button, input {
 .footer-platform-item.platform-instagram .footer-platform-icon { background: linear-gradient(135deg, #f09433 0%, #dc2743 55%, #bc1888 100%); }
 .footer-platform-item.platform-snapchat .footer-platform-icon { background: #FFFC00; color: #111827; border: 1px solid rgba(17, 24, 39, 0.14); }
 .footer-platform-item.platform-facebook .footer-platform-icon { background: linear-gradient(135deg, #2d88ff 0%, #1877f2 100%); }
+.footer-platform-item.platform-x .footer-platform-icon { background: #0b0f17; color: #ffffff; border: 1px solid rgba(248, 250, 252, 0.24); }
+.footer-platform-item.platform-whatsapp .footer-platform-icon { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); }
+.footer-platform-item.platform-threads .footer-platform-icon { background: linear-gradient(135deg, #18181b 0%, #09090b 100%); color: #ffffff; border: 1px solid rgba(226, 232, 240, 0.24); }
 
 .footer-platform-name {
   font-size: 0.81rem;
