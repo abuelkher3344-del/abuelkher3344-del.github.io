@@ -1,5 +1,5 @@
 /* ==========================================================================
-   أبو الخير للتقنية — Abuelkher Tech
+   أبو الخير للتقنية | Abu Elkher Tech
    قاعدة البيانات الموسوعية الموحّدة للمنظومة (Hub & Spoke Encyclopedia)
    33 عنصراً: 5 مواقع وأدوات + 18 تطبيقاً ومنصة مجانية مفتوحة + 10 أنظمة تجارية ورقابية
    ========================================================================== */
@@ -7,7 +7,7 @@
 window.ABUELKHER_CONTACT = {
   developerName: 'محمود أبو الخير',
   developerTitle: 'مطوّر التطبيقات والأنظمة الرقمية',
-  brandName: 'أبو الخير للتقنية — Abuelkher Tech',
+  brandName: 'أبو الخير للتقنية | Abu Elkher Tech',
   email: 'abuelkher3344@gmail.com',
   githubUrl: 'https://github.com/abuelkher3344-del',
   githubHandle: 'abuelkher3344-del',
