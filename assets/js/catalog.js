@@ -679,7 +679,7 @@ window.ABUELKHER_CATALOG = [
     id: 'mujamma-al-minasat',
     section: 'commercial',
     filters: ['commercial', 'upcoming'],
-    name: 'مُجمِّع المنصات',
+    name: 'مجمع المنصات',
     englishName: 'Mujamma Al-Minasat',
     category: 'إدارة المحتوى والمنصات',
     version: '1.0.0',
