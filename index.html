@@ -6,7 +6,7 @@
   <title>أبو الخير للتقنية | Abu Elkher Tech | الموسوعة والبوابة المركزية لمنظومة محمود أبو الخير</title>
   <meta name="description" content="البوابة والموسوعة المركزية الرسمية للمطور محمود أبو الخير (أبو الخير للتقنية | Abu Elkher Tech): مواقع وأدوات المنظومة، 18 تطبيقاً ومنصة مجانية مفتوحة، و10 أنظمة تجارية ورقابية احترافية (أونلاين وأوفلاين USB).">
   <meta name="author" content="محمود أبو الخير — مطوّر التطبيقات والأنظمة الرقمية">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#091315">
   <link rel="canonical" href="https://abuelkher3344-del.github.io/">
 
   <!-- أيقونات الموقع -->
@@ -124,13 +124,110 @@
 
     <nav aria-label="القائمة الرئيسية">
       <ul class="nav-links" id="navLinks">
-        <li><a href="#websites">المواقع والأدوات</a></li>
-        <li><a href="#free-apps">المجاني المفتوح</a></li>
-        <li><a href="#commercial-apps">التجاري والرقابي</a></li>
-        <li><a href="#channels">القنوات والطلب</a></li>
+        <li class="nav-dropdown" data-dropdown="sections">
+          <button class="nav-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            <span>الأقسام والمشاريع</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a class="dropdown-item" href="#websites" role="menuitem">
+              <span class="dropdown-item-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">المواقع والخدمات</span>
+                <span class="dropdown-item-desc">فاست سيف، صانع العقود، حاسبات البناء، المواريث</span>
+              </span>
+            </a>
+            <a class="dropdown-item" href="#card-bunyan-erp" data-jump-card="bunyan-erp" role="menuitem">
+              <span class="dropdown-item-ico ico-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">الأنظمة المحاسبية وERP</span>
+                <span class="dropdown-item-desc">بُنيان ERP، فاتورة برو، فاتورتي، تسعير المتاجر</span>
+              </span>
+            </a>
+            <a class="dropdown-item" href="#commercial-apps" role="menuitem">
+              <span class="dropdown-item-ico ico-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">التطبيقات التجارية والرقابية</span>
+                <span class="dropdown-item-desc">10 أنظمة تجارية ورقابية أونلاين وUSB</span>
+              </span>
+            </a>
+            <a class="dropdown-item" href="#free-apps" role="menuitem">
+              <span class="dropdown-item-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">التطبيقات المجانية المفتوحة</span>
+                <span class="dropdown-item-desc">18 تطبيقاً إسلامياً وتعليمياً وموسوعياً</span>
+              </span>
+            </a>
+            <a class="dropdown-item" href="#card-mujamma-al-minasat" data-jump-card="mujamma-al-minasat" role="menuitem">
+              <span class="dropdown-item-ico ico-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">مجمع المنصات</span>
+                <span class="dropdown-item-desc">إدارة القنوات وصناعة المحتوى والجدولة</span>
+              </span>
+            </a>
+          </div>
+        </li>
+
+        <li class="nav-dropdown" data-dropdown="tools">
+          <button class="nav-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            <span>الأدوات والدعم</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <button class="dropdown-item" type="button" data-tool-action="focus-search" role="menuitem">
+              <span class="dropdown-item-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">بحث سريع في البوابة</span>
+                <span class="dropdown-item-desc">الانتقال الفوري إلى حقل البحث والفلترة</span>
+              </span>
+            </button>
+            <button class="dropdown-item" type="button" data-tool-action="copy-portal" role="menuitem">
+              <span class="dropdown-item-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">نسخ رابط البوابة</span>
+                <span class="dropdown-item-desc">نسخ الرابط الرسمي abuelkher3344-del.github.io</span>
+              </span>
+            </button>
+            <button class="dropdown-item" type="button" data-tool-action="toggle-theme" role="menuitem">
+              <span class="dropdown-item-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">تبديل الوضع الليلي / النهاري</span>
+                <span class="dropdown-item-desc">تغيير مظهر الألوان المريح للعين</span>
+              </span>
+            </button>
+            <a class="dropdown-item" href="https://whatsapp.com/channel/0029Vb9ulZl23n3oe1DsxA3b" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <span class="dropdown-item-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">التواصل عبر واتساب</span>
+                <span class="dropdown-item-desc">قناة واتساب الرسمية للتحديثات</span>
+              </span>
+            </a>
+            <a class="dropdown-item" href="mailto:abuelkher3344@gmail.com" role="menuitem">
+              <span class="dropdown-item-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">التواصل عبر البريد الرسمي</span>
+                <span class="dropdown-item-desc">abuelkher3344@gmail.com</span>
+              </span>
+            </a>
+            <a class="dropdown-item" href="privacy.html" role="menuitem">
+              <span class="dropdown-item-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">سياسة الخصوصية</span>
+                <span class="dropdown-item-desc">السياسة الموحدة المتوافقة مع Google Play</span>
+              </span>
+            </a>
+            <a class="dropdown-item" href="sitemap.xml" role="menuitem">
+              <span class="dropdown-item-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M6 9v6"/><path d="M6 12h12v3"/></svg></span>
+              <span class="dropdown-item-text">
+                <span class="dropdown-item-title">خريطة الموقع (Sitemap)</span>
+                <span class="dropdown-item-desc">الفهرس الكامل لروابط المنظومة</span>
+              </span>
+            </a>
+          </div>
+        </li>
+
         <li><a href="#official-platforms">منصاتنا الرسمية</a></li>
         <li><a href="#developer">عن المطور</a></li>
-        <li><a href="privacy.html">الخصوصية</a></li>
         <li class="nav-contact-mobile"><a href="#contact-order">اطلب نسخة أو تواصل</a></li>
       </ul>
     </nav>
@@ -168,60 +265,108 @@
   </div>
 </header>
 
-<!-- الشريط الجانبي الأيمن: تنقل سريع بين الأقسام -->
+<!-- القائمة الجانبية اليمنى الاحترافية: التنقل السريع القابل للتمدد -->
 <aside class="side-dock side-dock-nav" aria-label="التنقل السريع بين الأقسام">
-  <a class="side-dock-item active" href="#top" data-spy-target="top" title="الرئيسية">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
-    <span>الرئيسية</span>
+  <a class="side-dock-item active" href="#top" data-spy-target="top" title="الرئيسية" aria-label="الرئيسية">
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg></span>
+    <span class="dock-label">الرئيسية</span>
   </a>
-  <a class="side-dock-item" href="#websites" data-spy-target="websites" title="مواقع وأدوات المنظومة">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-    <span>المواقع</span>
+  <a class="side-dock-item" href="#websites" data-spy-target="websites" title="المواقع والخدمات" aria-label="المواقع والخدمات">
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+    <span class="dock-label">المواقع والخدمات</span>
   </a>
-  <a class="side-dock-item" href="#free-apps" data-spy-target="free-apps" title="التطبيقات المجانية المفتوحة">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-    <span>المجانية</span>
+  <a class="side-dock-item" href="#free-apps" data-spy-target="free-apps" title="التطبيقات المجانية" aria-label="التطبيقات المجانية">
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+    <span class="dock-label">التطبيقات المجانية</span>
   </a>
-  <a class="side-dock-item" href="#commercial-apps" data-spy-target="commercial-apps" title="الأنظمة التجارية والرقابية">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-    <span>التجارية</span>
+  <a class="side-dock-item" href="#commercial-apps" data-spy-target="commercial-apps" title="التطبيقات التجارية والأنظمة" aria-label="التطبيقات التجارية والأنظمة">
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+    <span class="dock-label">التطبيقات التجارية والأنظمة</span>
   </a>
-  <a class="side-dock-item side-dock-accent" href="#card-mujamma-al-minasat" data-jump-card="mujamma-al-minasat" title="مجمع المنصات — Mujamma Al-Minasat">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-    <span>المجمع</span>
+  <a class="side-dock-item side-dock-accent" href="#card-mujamma-al-minasat" data-jump-card="mujamma-al-minasat" title="مجمع المنصات" aria-label="مجمع المنصات">
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+    <span class="dock-label">مجمع المنصات</span>
   </a>
-  <a class="side-dock-item side-dock-accent" href="#card-bunyan-erp" data-jump-card="bunyan-erp" title="بُنيان الإداري والمحاسبي — Bunyan ERP">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-    <span>بنيان</span>
+  <a class="side-dock-item side-dock-accent" href="#card-bunyan-erp" data-jump-card="bunyan-erp" title="نظام بنيان (ERP)" aria-label="نظام بنيان (ERP)">
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+    <span class="dock-label">نظام بنيان (ERP)</span>
   </a>
 </aside>
 
-<!-- الشريط الجانبي الأيسر: أيقونات المنصات والروابط السريعة -->
-<aside class="side-dock side-dock-social" aria-label="أيقونات المنصات والروابط السريعة">
+<!-- القائمة الجانبية اليسرى الاحترافية: منصاتنا وأدوات البوابة -->
+<aside class="side-dock side-dock-social" aria-label="منصاتنا وأدوات البوابة">
   <a class="side-social-btn social-yt" href="https://www.youtube.com/@kikaaa120" target="_blank" rel="noopener noreferrer" data-tooltip="يوتيوب — القنوات الرسمية" aria-label="يوتيوب — القنوات الرسمية">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></span>
+    <span class="dock-label">يوتيوب</span>
   </a>
   <a class="side-social-btn social-tt" href="https://www.tiktok.com/@abuelkher2233" target="_blank" rel="noopener noreferrer" data-tooltip="تيك توك" aria-label="تيك توك">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></span>
+    <span class="dock-label">تيك توك</span>
   </a>
   <a class="side-social-btn social-ig" href="https://www.instagram.com/abuelkher_tech/" target="_blank" rel="noopener noreferrer" data-tooltip="إنستغرام — أبو الخير للتقنية" aria-label="إنستغرام — أبو الخير للتقنية">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+    <span class="dock-label">إنستغرام</span>
   </a>
   <a class="side-social-btn social-fb" href="https://www.facebook.com/share/1ANyffyWdZ/" target="_blank" rel="noopener noreferrer" data-tooltip="فيسبوك" aria-label="فيسبوك">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></span>
+    <span class="dock-label">فيسبوك</span>
   </a>
   <a class="side-social-btn social-tg" href="https://t.me/abu_elkher_tech_hub" target="_blank" rel="noopener noreferrer" data-tooltip="قناة تليجرام الرسمية" aria-label="قناة تليجرام الرسمية">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.66c.29-1.22-.45-1.7-1.25-1.4L2.88 10.12c-1.21.48-1.2 1.15-.22 1.45l4.57 1.42 10.6-6.68c.5-.3.96-.14.58.2l-8.58 7.75-.32 4.74c.47 0 .67-.22.93-.47l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.69-.8l3.01-14.37z"/></svg>
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.66c.29-1.22-.45-1.7-1.25-1.4L2.88 10.12c-1.21.48-1.2 1.15-.22 1.45l4.57 1.42 10.6-6.68c.5-.3.96-.14.58.2l-8.58 7.75-.32 4.74c.47 0 .67-.22.93-.47l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.69-.8l3.01-14.37z"/></svg></span>
+    <span class="dock-label">تليجرام</span>
   </a>
   <a class="side-social-btn social-li" href="https://www.linkedin.com/in/mahmoud-abu-elkher-5a660a456" target="_blank" rel="noopener noreferrer" data-tooltip="لينكدإن" aria-label="لينكدإن">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></span>
+    <span class="dock-label">لينكدإن</span>
   </a>
   <a class="side-social-btn social-wa" href="https://whatsapp.com/channel/0029Vb9ulZl23n3oe1DsxA3b" target="_blank" rel="noopener noreferrer" data-tooltip="قناة واتساب الرسمية" aria-label="قناة واتساب الرسمية">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>
+    <span class="dock-label">واتساب</span>
   </a>
   <span class="side-dock-divider" aria-hidden="true"></span>
-  <a class="side-dock-all" href="#official-platforms" data-tooltip="عرض كل المنصات (23)" aria-label="عرض جميع القنوات والمنصات الـ 23">23</a>
+  <button type="button" class="side-social-btn side-tools-btn" id="quickToolsDockBtn" aria-expanded="false" aria-controls="quickToolsPopover" data-tooltip="قائمة الأدوات السريعة" aria-label="فتح قائمة الأدوات السريعة">
+    <span class="dock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+    <span class="dock-label">الأدوات السريعة</span>
+  </button>
 </aside>
+
+<!-- قائمة الأدوات السريعة العائمة -->
+<div class="quick-tools-popover" id="quickToolsPopover" role="dialog" aria-label="قائمة الأدوات السريعة">
+  <div class="qtp-head">
+    <span>قائمة الأدوات السريعة</span>
+    <button type="button" class="qtp-close" id="quickToolsCloseBtn" aria-label="إغلاق قائمة الأدوات">&times;</button>
+  </div>
+  <div class="qtp-list">
+    <button type="button" class="qtp-item" data-tool-action="focus-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>بحث سريع في البوابة</span>
+    </button>
+    <button type="button" class="qtp-item" data-tool-action="copy-portal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span>نسخ رابط البوابة</span>
+    </button>
+    <button type="button" class="qtp-item" data-tool-action="toggle-theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span>تبديل الوضع الليلي / النهاري</span>
+    </button>
+    <a class="qtp-item" href="#official-platforms">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      <span>جميع القنوات والمنصات (23)</span>
+    </a>
+    <a class="qtp-item" href="#contact-order">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>طلب نسخة / تواصل رسمي</span>
+    </a>
+    <a class="qtp-item" href="privacy.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>سياسة الخصوصية</span>
+    </a>
+    <a class="qtp-item" href="sitemap.xml">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M6 9v6"/><path d="M6 12h12v3"/></svg>
+      <span>خريطة الموقع (Sitemap)</span>
+    </a>
+  </div>
+</div>
 
 <main>
   <!-- الواجهة الافتتاحية وشريط المؤشرات -->
@@ -275,46 +420,6 @@
       </div>
     </div>
   </section>
-
-  <!-- شريط أفقي مضغوط للشاشات الضيقة والموبايل -->
-  <div class="mobile-quick-dock" aria-label="شريط التنقل والمنصات السريع">
-    <div class="container">
-      <div class="mobile-quick-dock-inner">
-        <div class="mqd-nav-group">
-          <a class="mqd-pill active" href="#top" data-spy-target="top">الرئيسية</a>
-          <a class="mqd-pill" href="#websites" data-spy-target="websites">المواقع</a>
-          <a class="mqd-pill" href="#free-apps" data-spy-target="free-apps">المجانية</a>
-          <a class="mqd-pill" href="#commercial-apps" data-spy-target="commercial-apps">التجارية</a>
-          <a class="mqd-pill mqd-pill-accent" href="#card-mujamma-al-minasat" data-jump-card="mujamma-al-minasat">مجمع المنصات</a>
-          <a class="mqd-pill mqd-pill-accent" href="#card-bunyan-erp" data-jump-card="bunyan-erp">بنيان</a>
-        </div>
-        <div class="mqd-social-group">
-          <a class="mqd-social-btn social-yt" href="https://www.youtube.com/@kikaaa120" target="_blank" rel="noopener noreferrer" title="يوتيوب" aria-label="يوتيوب">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
-          </a>
-          <a class="mqd-social-btn social-tt" href="https://www.tiktok.com/@abuelkher2233" target="_blank" rel="noopener noreferrer" title="تيك توك" aria-label="تيك توك">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-          </a>
-          <a class="mqd-social-btn social-ig" href="https://www.instagram.com/abuelkher_tech/" target="_blank" rel="noopener noreferrer" title="إنستغرام" aria-label="إنستغرام">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </a>
-          <a class="mqd-social-btn social-fb" href="https://www.facebook.com/share/1ANyffyWdZ/" target="_blank" rel="noopener noreferrer" title="فيسبوك" aria-label="فيسبوك">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-          </a>
-          <a class="mqd-social-btn social-tg" href="https://t.me/abu_elkher_tech_hub" target="_blank" rel="noopener noreferrer" title="تليجرام" aria-label="تليجرام">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.66c.29-1.22-.45-1.7-1.25-1.4L2.88 10.12c-1.21.48-1.2 1.15-.22 1.45l4.57 1.42 10.6-6.68c.5-.3.96-.14.58.2l-8.58 7.75-.32 4.74c.47 0 .67-.22.93-.47l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.69-.8l3.01-14.37z"/></svg>
-          </a>
-          <a class="mqd-social-btn social-li" href="https://www.linkedin.com/in/mahmoud-abu-elkher-5a660a456" target="_blank" rel="noopener noreferrer" title="لينكدإن" aria-label="لينكدإن">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-          </a>
-          <a class="mqd-social-btn social-wa" href="https://whatsapp.com/channel/0029Vb9ulZl23n3oe1DsxA3b" target="_blank" rel="noopener noreferrer" title="واتساب" aria-label="واتساب">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-          </a>
-          <a class="mqd-social-all" href="#official-platforms" title="عرض كل المنصات (23)" aria-label="عرض جميع المنصات الـ 23">23</a>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <div class="container">
     <div class="global-empty-state" id="globalEmptyState">
@@ -477,392 +582,6 @@
     </div>
   </section>
 
-  <!-- 4.5) قسم منصاتنا وقنواتنا الرسمية -->
-  <section class="section" id="official-platforms">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">خامساً • الحسابات والقنوات الموثّقة</span>
-          <div class="section-head-row">
-            <h2 class="section-title">منصاتنا وقنواتنا الرسمية</h2>
-            <span class="section-count-badge">23 منصة وقناة</span>
-          </div>
-          <p class="section-subtitle">تابع منظومة أبو الخير للتقنية ومواقعها وقنواتها الرسمية عبر جميع المنصات بفتح مباشر وآمن في تبويب جديد.</p>
-        </div>
-      </div>
-
-      <div class="platforms-grid">
-        <article class="platform-card platform-web">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">موقع ويب</span>
-              <h3 class="platform-title">موقع أبو الخير للتقنية</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://abuelkher3344-del.github.io/" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-web">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">موقع ويب</span>
-              <h3 class="platform-title">موقع نقل العفش</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://abuelkher3344-del.github.io/fast-safe-moving-sa/" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-telegram">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.66c.29-1.22-.45-1.7-1.25-1.4L2.88 10.12c-1.21.48-1.2 1.15-.22 1.45l4.57 1.42 10.6-6.68c.5-.3.96-.14.58.2l-8.58 7.75-.32 4.74c.47 0 .67-.22.93-.47l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.69-.8l3.01-14.37z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">تليجرام</span>
-              <h3 class="platform-title">قناة تليجرام الرسمية (أبو الخير للتقنية والحلول الرقمية)</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://t.me/abu_elkher_tech_hub" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-linkedin">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">لينكدإن</span>
-              <h3 class="platform-title">لينكدإن (LinkedIn)</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.linkedin.com/in/mahmoud-abu-elkher-5a660a456" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-youtube">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">يوتيوب</span>
-              <h3 class="platform-title">يوتيوب — كيكاتي (Kikaty)</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.youtube.com/@kikaaa120" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-youtube">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">يوتيوب</span>
-              <h3 class="platform-title">يوتيوب — مشكاة النبوة</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.youtube.com/@mishkatalnubuwa" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-youtube">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">يوتيوب</span>
-              <h3 class="platform-title">يوتيوب — خبايا الموبايل</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.youtube.com/@KhabayaMobile" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-youtube">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">يوتيوب</span>
-              <h3 class="platform-title">يوتيوب — أكل وشرب صح</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://youtube.com/@aklwshurbsah?si=L0aCyDH1znKNcCEH" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-youtube">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">يوتيوب</span>
-              <h3 class="platform-title">يوتيوب — اعترافات الهاتف</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://youtube.com/@phoneconfessions?si=ji9TSjxhz8_eb9ZX" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-youtube">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">يوتيوب</span>
-              <h3 class="platform-title">يوتيوب — لقطة من التاريخ</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://youtube.com/@laqtaminaltarikh-h5p?si=7VVOX072dkaHSOBz" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-youtube">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">يوتيوب</span>
-              <h3 class="platform-title">يوتيوب — علم المطبخ</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.youtube.com/@ElmElMatbakh" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-tiktok">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">تيك توك</span>
-              <h3 class="platform-title">تيك توك — الحساب الأول</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.tiktok.com/@abuelkher2233" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-tiktok">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">تيك توك</span>
-              <h3 class="platform-title">تيك توك — الحساب الثاني</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.tiktok.com/@tota2sat" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-instagram">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">إنستغرام</span>
-              <h3 class="platform-title">إنستغرام</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.instagram.com/kikaty232" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-snapchat">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.02 2.5c-2.64 0-4.96 1.85-5.05 5.1-.03.98.05 1.98.12 2.75-.38.17-.91.02-1.3-.15-.3-.13-.62-.15-.82.06-.22.23-.15.65.17.87.48.33 1.24.53 1.56.85.18.18.08.56-.07.88-.58 1.22-1.76 2.53-3.11 2.94-.32.1-.45.42-.3.7.14.27.49.4.96.48.13.02.21.14.24.31.06.34.18.67.53.72.52.07 1.15.01 1.79.22.64.21 1.07.86 1.86 1.22.84.38 1.95.36 3.43.36s2.59.02 3.43-.36c.79-.36 1.22-1.01 1.86-1.22.64-.21 1.27-.15 1.79-.22.35-.05.47-.38.53-.72.03-.17.11-.29.24-.31.47-.08.82-.21.96-.48.15-.28.02-.6-.3-.7-1.35-.41-2.53-1.72-3.11-2.94-.15-.32-.25-.7-.07-.88.32-.32 1.08-.52 1.56-.85.32-.22.39-.64.17-.87-.2-.21-.52-.19-.82-.06-.39.17-.92.32-1.3.15.07-.77.15-1.77.12-2.75-.09-3.25-2.41-5.1-5.05-5.1z" fill="#ffffff"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">سناب شات</span>
-              <h3 class="platform-title">سناب شات</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.snapchat.com/add/kikaty232?share_id=VCciozzUDzU&amp;locale=ar-AE" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-facebook">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">فيسبوك</span>
-              <h3 class="platform-title">فيسبوك 1</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.facebook.com/share/1ANyffyWdZ/" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-facebook">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">فيسبوك</span>
-              <h3 class="platform-title">فيسبوك 2</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.facebook.com/share/1AP2f9zCzU/" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-facebook">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">فيسبوك</span>
-              <h3 class="platform-title">فيسبوك 3</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.facebook.com/share/1HJUTgCWv4/" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-telegram">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.66c.29-1.22-.45-1.7-1.25-1.4L2.88 10.12c-1.21.48-1.2 1.15-.22 1.45l4.57 1.42 10.6-6.68c.5-.3.96-.14.58.2l-8.58 7.75-.32 4.74c.47 0 .67-.22.93-.47l2.24-2.18 4.66 3.44c.86.47 1.48.23 1.69-.8l3.01-14.37z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">تليجرام</span>
-              <h3 class="platform-title">تليجرام (التداول MT5)</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://t.me/elkher_fx" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-x">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">X (تويتر)</span>
-              <h3 class="platform-title">X (تويتر)</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://x.com/MahmoudAbuv8" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-whatsapp">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">واتساب</span>
-              <h3 class="platform-title">قناة واتساب</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://whatsapp.com/channel/0029Vb9ulZl23n3oe1DsxA3b" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-instagram">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">إنستغرام</span>
-              <h3 class="platform-title">إنستغرام الجديد</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.instagram.com/abuelkher_tech/" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-
-        <article class="platform-card platform-threads">
-          <div class="platform-card-head">
-            <span class="platform-logo-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
-            </span>
-            <div class="platform-info">
-              <span class="platform-tag">Threads</span>
-              <h3 class="platform-title">Threads</h3>
-            </div>
-          </div>
-          <a class="platform-open-btn" href="https://www.threads.net/@abuelkher_tech" target="_blank" rel="noopener noreferrer">
-            <span>فتح مباشر</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- 5) بروفايل المطور -->
   <section class="section" id="developer">
     <div class="container">
@@ -967,9 +686,13 @@
       </div>
     </div>
 
-    <div class="footer-platforms" aria-label="منصاتنا وقنواتنا الرسمية">
+    <div class="footer-platforms" id="official-platforms" aria-label="منصاتنا وقنواتنا الرسمية">
       <div class="footer-platforms-head">
-        <h4>منصاتنا وقنواتنا الرسمية</h4>
+        <div>
+          <span class="section-kicker footer-platforms-kicker">الحسابات والقنوات الموثّقة</span>
+          <h4>منصاتنا وقنواتنا الرسمية</h4>
+          <p class="footer-platforms-sub">تابع منظومة أبو الخير للتقنية ومواقعها وقنواتها الرسمية عبر جميع المنصات بفتح مباشر وآمن في تبويب جديد.</p>
+        </div>
         <span class="footer-platforms-count">23 منصة وقناة</span>
       </div>
       <div class="footer-platforms-grid">
@@ -1165,6 +888,32 @@
     </div>
   </div>
 </footer>
+
+<!-- شريط سفلي أنيق للشاشات الصغيرة والموبايل (< 1200px) -->
+<nav class="mobile-bottom-dock" aria-label="التنقل السريع للموبايل">
+  <a class="mbd-item active" href="#top" data-spy-target="top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+    <span>الرئيسية</span>
+  </a>
+  <a class="mbd-item" href="#websites" data-spy-target="websites">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    <span>المواقع</span>
+  </a>
+  <a class="mbd-item" href="#free-apps" data-spy-target="free-apps">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>المجانية</span>
+  </a>
+  <a class="mbd-item" href="#commercial-apps" data-spy-target="commercial-apps">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+    <span>التجارية</span>
+  </a>
+  <button type="button" class="mbd-item" id="mobileToolsDockBtn" aria-expanded="false" aria-controls="quickToolsPopover">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>الأدوات</span>
+  </button>
+</nav>
+
+<div class="portal-toast" id="portalToast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/catalog.js" defer></script>
 <script src="assets/js/main.js" defer></script>

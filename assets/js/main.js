@@ -37,19 +37,168 @@
     });
   }
 
-  // 2. Mobile Menu Toggle
+  // 2. Mobile Menu Toggle + Navbar Dropdowns + Quick Tools Popover + Toast
   const menuBtn = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
+  const navDropdowns = Array.from(document.querySelectorAll('.nav-dropdown'));
+  const quickToolsPopover = document.getElementById('quickToolsPopover');
+  const quickToolsDockBtn = document.getElementById('quickToolsDockBtn');
+  const mobileToolsDockBtn = document.getElementById('mobileToolsDockBtn');
+  const quickToolsCloseBtn = document.getElementById('quickToolsCloseBtn');
+  const portalToast = document.getElementById('portalToast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    if (!portalToast) return;
+    portalToast.textContent = msg;
+    portalToast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      portalToast.classList.remove('show');
+    }, 2400);
+  }
+
+  function closeAllDropdowns() {
+    navDropdowns.forEach(function (dd) {
+      dd.classList.remove('open');
+      const trig = dd.querySelector('.nav-dropdown-trigger');
+      if (trig) trig.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function setQuickToolsOpen(isOpen) {
+    if (!quickToolsPopover) return;
+    quickToolsPopover.classList.toggle('open', isOpen);
+    if (quickToolsDockBtn) quickToolsDockBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (mobileToolsDockBtn) mobileToolsDockBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
   if (menuBtn && navLinks) {
     menuBtn.addEventListener('click', function () {
       navLinks.classList.toggle('open');
+      if (!navLinks.classList.contains('open')) closeAllDropdowns();
     });
     navLinks.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         navLinks.classList.remove('open');
+        closeAllDropdowns();
       });
     });
   }
+
+  navDropdowns.forEach(function (dd) {
+    const trig = dd.querySelector('.nav-dropdown-trigger');
+    if (!trig) return;
+    trig.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains('open');
+      closeAllDropdowns();
+      setQuickToolsOpen(false);
+      if (willOpen) {
+        dd.classList.add('open');
+        trig.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  if (quickToolsDockBtn) {
+    quickToolsDockBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeAllDropdowns();
+      setQuickToolsOpen(!(quickToolsPopover && quickToolsPopover.classList.contains('open')));
+    });
+  }
+  if (mobileToolsDockBtn) {
+    mobileToolsDockBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeAllDropdowns();
+      setQuickToolsOpen(!(quickToolsPopover && quickToolsPopover.classList.contains('open')));
+    });
+  }
+  if (quickToolsCloseBtn) {
+    quickToolsCloseBtn.addEventListener('click', function () {
+      setQuickToolsOpen(false);
+    });
+  }
+  if (quickToolsPopover) {
+    quickToolsPopover.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setQuickToolsOpen(false);
+      });
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.nav-dropdown')) {
+      closeAllDropdowns();
+    }
+    if (quickToolsPopover && quickToolsPopover.classList.contains('open')) {
+      if (!e.target.closest('#quickToolsPopover') && !e.target.closest('#quickToolsDockBtn') && !e.target.closest('#mobileToolsDockBtn')) {
+        setQuickToolsOpen(false);
+      }
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeAllDropdowns();
+      setQuickToolsOpen(false);
+    }
+  });
+
+  // Unified Quick Tool Actions (Search Focus / Copy Portal URL / Theme Toggle)
+  async function copyTextSafe(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {}
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    const toolBtn = e.target.closest('[data-tool-action]');
+    if (!toolBtn) return;
+    const action = toolBtn.getAttribute('data-tool-action');
+    closeAllDropdowns();
+    setQuickToolsOpen(false);
+    if (navLinks) navLinks.classList.remove('open');
+
+    if (action === 'focus-search') {
+      const searchEl = document.getElementById('appSearch');
+      if (window.scrollY > 120) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (searchEl) {
+        setTimeout(function () {
+          searchEl.focus();
+          searchEl.select();
+        }, window.scrollY > 120 ? 220 : 20);
+      }
+    } else if (action === 'copy-portal') {
+      const portalUrl = (window.ABUELKHER_CONTACT && window.ABUELKHER_CONTACT.portalUrl) || 'https://abuelkher3344-del.github.io/';
+      copyTextSafe(portalUrl).then(function (ok) {
+        showToast(ok ? 'تم نسخ رابط بوابة أبو الخير للتقنية ✓' : 'تعذر النسخ التلقائي — يرجى نسخ الرابط يدوياً');
+      });
+    } else if (action === 'toggle-theme') {
+      if (themeBtn) themeBtn.click();
+      showToast('تم تبديل مظهر الألوان ✓');
+    }
+  });
 
   // Helpers
   function escapeHtml(str) {
@@ -282,7 +431,7 @@
       return (
         '<article id="card-' + escapeHtml(item.id) + '" class="' + cardCls + '" data-id="' + escapeHtml(item.id) + '" data-section="' + escapeHtml(item.section) + '" data-filters="' + escapeHtml((item.filters || []).join(',')) + '" data-search="' + escapeHtml(searchText) + '">' +
           '<div class="app-card-head">' +
-            '<img class="app-icon" src="' + escapeHtml(item.icon) + '" alt="أيقونة ' + escapeHtml(item.name) + '" loading="lazy" width="44" height="44">' +
+            '<img class="app-icon" src="' + escapeHtml(item.icon) + '" alt="أيقونة ' + escapeHtml(item.name) + '" loading="lazy" width="48" height="48">' +
             '<div class="app-title-group">' +
               '<h3 class="app-title">' + escapeHtml(item.name) + '</h3>' +
               '<div class="app-meta-row">' +
