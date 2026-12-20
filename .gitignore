@@ -1,0 +1,27 @@
+# Security & Signing Keys (NEVER commit)
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*signing-info*
+*secrets*
+*credentials*
+.env
+.env.*
+
+# Build Packages & Archives (NEVER expose publicly)
+*.aab
+*.apk
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Dependencies & System Files
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+*.bak

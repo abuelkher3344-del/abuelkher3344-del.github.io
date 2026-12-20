@@ -3,3 +3,5 @@ Allow: /
 
 Sitemap: https://abuelkher3344-del.github.io/sitemap.xml
 Sitemap: https://abuelkher3344-del.github.io/fast-safe-moving-sa/sitemap.xml
+Sitemap: https://abuelkher3344-del.github.io/contracts-builder-pro/sitemap.xml
+Sitemap: https://abuelkher3344-del.github.io/construction-calculator-pro/sitemap.xml

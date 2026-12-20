@@ -1,6 +1,7 @@
 /* ==========================================================================
    أبو الخير للتقنية — Abuelkher Tech
-   التفاعلات: البحث الفوري، تصفية التصنيفات، معرض الصور (Lightbox)، والوضع الليلي/النهاري
+   التفاعلات: الموسوعة الديناميكية، البحث الفوري، الفلاتر السريعة، النافذة التفصيلية،
+   نموذج الطلب الذكي، معرض الصور (Lightbox)، والوضع الليلي/النهاري
    ========================================================================== */
 
 (function () {
@@ -50,49 +51,259 @@
     });
   }
 
-  // 3. Instant Search & Category Filtering (Home Page)
-  const searchInput = document.getElementById('appSearch');
-  const filterButtons = document.querySelectorAll('.filter-pill');
-  const appCards = document.querySelectorAll('.app-card');
-  const resultsCount = document.getElementById('resultsCount');
-  const emptyState = document.getElementById('emptyState');
+  // Helpers
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
-  if (appCards.length > 0 && (searchInput || filterButtons.length > 0)) {
-    let activeCategory = 'all';
+  function normalizeAr(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/[إأآا]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/[\u064B-\u065F]/g, '')
+      .trim();
+  }
 
-    function normalizeAr(str) {
-      return (str || '')
-        .toLowerCase()
-        .replace(/[إأآا]/g, 'ا')
-        .replace(/ى/g, 'ي')
-        .replace(/ة/g, 'ه')
-        .replace(/[\u064B-\u065F]/g, '')
-        .trim();
+  const ICONS = {
+    external: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+    info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+    play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.97 1.97 0 0 1-.61-1.436V3.25c0-.56.234-1.073.61-1.436zm11.27 11.27l2.927 2.927-11.22 6.384 8.293-9.31zm3.95-1.158l2.548 1.45c.83.472.83 1.676 0 2.148l-2.548 1.45-3.178-3.178 3.178-1.87zM6.587 1.605l11.22 6.384-2.927 2.927-8.293-9.31z"/></svg>',
+    order: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+    cart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'
+  };
+
+  // 3. Hub & Spoke Encyclopedia Renderer & Interactive Filtering (Home Page)
+  const catalog = Array.isArray(window.ABUELKHER_CATALOG) ? window.ABUELKHER_CATALOG : [];
+  const websitesGrid = document.getElementById('websitesGrid');
+  const freeAppsGrid = document.getElementById('freeAppsGrid');
+  const commercialAppsGrid = document.getElementById('commercialAppsGrid');
+
+  if (catalog.length > 0 && websitesGrid && freeAppsGrid && commercialAppsGrid) {
+    const grids = {
+      websites: websitesGrid,
+      free: freeAppsGrid,
+      commercial: commercialAppsGrid
+    };
+
+    const sections = {
+      websites: document.getElementById('websites'),
+      free: document.getElementById('free-apps'),
+      commercial: document.getElementById('commercial-apps')
+    };
+
+    const sectionCounts = {
+      websites: document.getElementById('websitesCount'),
+      free: document.getElementById('freeAppsCount'),
+      commercial: document.getElementById('commercialAppsCount')
+    };
+
+    function buildActionsHtml(item, isModal) {
+      const btns = [];
+
+      if (!isModal) {
+        btns.push(
+          '<button class="btn btn-secondary btn-sm" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
+            ICONS.info + ' تفاصيل وإمكانيات' +
+          '</button>'
+        );
+      } else if (item.detailUrl) {
+        btns.push(
+          '<a class="btn btn-secondary" href="' + escapeHtml(item.detailUrl) + '">' +
+            ICONS.info + ' صفحة الشرح والصور الكاملة' +
+          '</a>'
+        );
+      }
+
+      if (item.section === 'commercial') {
+        // المسار التجاري والرقابي: يمنع أي تحميل مباشر لـ .aab أو النسخة الكاملة
+        if (item.demoUrl) {
+          btns.push(
+            '<a class="btn btn-secondary' + (isModal ? '' : ' btn-sm') + '" href="' + escapeHtml(item.demoUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              ICONS.external + ' معاينة / تجربة Demo' +
+            '</a>'
+          );
+        }
+        btns.push(
+          '<button class="btn btn-commercial' + (isModal ? '' : ' btn-sm full-width') + '" type="button" data-order-app="' + escapeHtml(item.name) + '">' +
+            ICONS.cart + ' اطلب النسخة الكاملة / كود التفعيل' +
+          '</button>'
+        );
+      } else if (item.section === 'free') {
+        // المسار المجاني المفتوح: بدون أي أزرار شراء أو أكواد تفعيل
+        if (item.playUrl) {
+          btns.push(
+            '<a class="btn btn-play' + (isModal ? '' : ' btn-sm') + '" href="' + escapeHtml(item.playUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              ICONS.play + ' تحميل رسمي من Google Play' +
+            '</a>'
+          );
+        }
+        if (item.webUrl) {
+          btns.push(
+            '<a class="btn btn-primary' + (isModal ? '' : ' btn-sm' + (item.playUrl ? ' full-width' : '')) + '" href="' + escapeHtml(item.webUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              ICONS.external + ' ' + escapeHtml(item.webLabel || 'معاينة / فتح مباشر') +
+            '</a>'
+          );
+        }
+      } else {
+        // قسم مواقع وأدوات المنظومة
+        if (item.webUrl) {
+          btns.push(
+            '<a class="btn btn-primary' + (isModal ? '' : ' btn-sm') + '" href="' + escapeHtml(item.webUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              ICONS.external + ' ' + escapeHtml(item.webLabel || 'زيارة الموقع') +
+            '</a>'
+          );
+        } else {
+          btns.push(
+            '<span class="btn btn-disabled' + (isModal ? '' : ' btn-sm') + '">قريباً — قيد التجهيز</span>'
+          );
+        }
+      }
+
+      return btns.join('');
     }
 
+    function createCardHtml(item) {
+      const searchText = [
+        item.name,
+        item.englishName,
+        item.category,
+        item.statusLabel,
+        item.trackBadge,
+        item.shortDesc,
+        item.fullDesc,
+        (item.features || []).join(' '),
+        (item.runModes || []).join(' ')
+      ].join(' ');
+
+      const modesHtml = (item.runModes || [])
+        .map(function (m) { return '<span class="mode-chip">' + escapeHtml(m) + '</span>'; })
+        .join('');
+
+      const cardCls = 'app-card' + (item.section === 'commercial' ? ' card-commercial' : '');
+
+      return (
+        '<article class="' + cardCls + '" data-id="' + escapeHtml(item.id) + '" data-section="' + escapeHtml(item.section) + '" data-filters="' + escapeHtml((item.filters || []).join(',')) + '" data-search="' + escapeHtml(searchText) + '">' +
+          '<div class="app-card-head">' +
+            '<img class="app-icon" src="' + escapeHtml(item.icon) + '" alt="أيقونة ' + escapeHtml(item.name) + '" loading="lazy" width="64" height="64">' +
+            '<div class="app-title-group">' +
+              '<h3 class="app-title">' + escapeHtml(item.name) + '</h3>' +
+              '<div class="app-meta-row">' +
+                '<span class="cat-tag">' + escapeHtml(item.category) + '</span>' +
+                '<span class="ver-tag">' + escapeHtml(item.version) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="app-status-row">' +
+            '<span class="status-pill ' + escapeHtml(item.statusType) + '">' + escapeHtml(item.statusLabel) + '</span>' +
+            (item.trackBadge ? '<span class="track-mini-tag">' + escapeHtml(item.trackBadge) + '</span>' : '') +
+          '</div>' +
+          '<p class="app-desc">' + escapeHtml(item.shortDesc) + '</p>' +
+          '<div class="run-modes-row" aria-label="طريقة التشغيل">' + modesHtml + '</div>' +
+          '<div class="app-card-actions">' + buildActionsHtml(item, false) + '</div>' +
+        '</article>'
+      );
+    }
+
+    // Render items into their 3 dedicated sections
+    const grouped = { websites: [], free: [], commercial: [] };
+    catalog.forEach(function (item) {
+      if (grouped[item.section]) grouped[item.section].push(createCardHtml(item));
+    });
+    websitesGrid.innerHTML = grouped.websites.join('');
+    freeAppsGrid.innerHTML = grouped.free.join('');
+    commercialAppsGrid.innerHTML = grouped.commercial.join('');
+
+    // Populate commercial order select dropdown
+    const orderAppSelect = document.getElementById('orderAppSelect');
+    if (orderAppSelect) {
+      const commercialItems = catalog.filter(function (i) { return i.section === 'commercial'; });
+      orderAppSelect.innerHTML = commercialItems
+        .map(function (i) {
+          return '<option value="' + escapeHtml(i.name) + '">' + escapeHtml(i.name) + ' (' + escapeHtml(i.englishName) + ')</option>';
+        })
+        .join('') + '<option value="طلب تطوير نظام مخصص">طلب تطوير موقع أو نظام مخصص</option>';
+    }
+
+    // Populate accurate filter pill counts
+    const filterButtons = Array.from(document.querySelectorAll('.filter-pill[data-filter]'));
+    filterButtons.forEach(function (btn) {
+      const f = btn.getAttribute('data-filter');
+      const count = f === 'all'
+        ? catalog.length
+        : catalog.filter(function (item) { return (item.filters || []).includes(f); }).length;
+      const badge = btn.querySelector('.pill-count');
+      if (badge) badge.textContent = '(' + count + ')';
+    });
+
+    // Update hero stats accurately from catalog
+    const statWebsites = document.getElementById('statWebsites');
+    const statFree = document.getElementById('statFree');
+    const statCommercial = document.getElementById('statCommercial');
+    if (statWebsites) {
+      const liveSites = catalog.filter(function (i) { return i.section === 'websites' && i.webUrl; }).length;
+      statWebsites.textContent = liveSites + '+1';
+    }
+    if (statFree) {
+      statFree.textContent = catalog.filter(function (i) { return i.section === 'free'; }).length;
+    }
+    if (statCommercial) {
+      statCommercial.textContent = catalog.filter(function (i) { return i.section === 'commercial'; }).length;
+    }
+
+    // Filtering & Instant Search
+    const searchInput = document.getElementById('appSearch');
+    const searchClear = document.getElementById('searchClear');
+    const resultsCount = document.getElementById('resultsCount');
+    const globalEmpty = document.getElementById('globalEmptyState');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const allCards = Array.from(document.querySelectorAll('.app-card[data-id]'));
+
+    let activeFilter = 'all';
+
     function applyFilter() {
-      const q = normalizeAr(searchInput ? searchInput.value : '');
-      let visible = 0;
+      const rawQuery = searchInput ? searchInput.value : '';
+      const q = normalizeAr(rawQuery);
+      if (searchClear) searchClear.classList.toggle('visible', rawQuery.trim().length > 0);
 
-      appCards.forEach(function (card) {
-        const cats = (card.getAttribute('data-categories') || '').split(',');
+      let totalVisible = 0;
+      const secVisible = { websites: 0, free: 0, commercial: 0 };
+
+      allCards.forEach(function (card) {
+        const filters = (card.getAttribute('data-filters') || '').split(',');
+        const sec = card.getAttribute('data-section');
         const hay = normalizeAr(card.getAttribute('data-search') || card.textContent);
-        const catMatch = activeCategory === 'all' || cats.includes(activeCategory);
+        const filterMatch = activeFilter === 'all' || filters.includes(activeFilter);
         const searchMatch = !q || hay.includes(q);
+        const show = filterMatch && searchMatch;
 
-        if (catMatch && searchMatch) {
-          card.style.display = '';
-          visible++;
-        } else {
-          card.style.display = 'none';
+        card.style.display = show ? '' : 'none';
+        if (show) {
+          totalVisible++;
+          if (secVisible[sec] !== undefined) secVisible[sec]++;
+        }
+      });
+
+      Object.keys(sections).forEach(function (key) {
+        if (sections[key]) {
+          sections[key].style.display = secVisible[key] > 0 ? '' : 'none';
+        }
+        if (sectionCounts[key]) {
+          sectionCounts[key].textContent = secVisible[key] + ' عنصر';
         }
       });
 
       if (resultsCount) {
-        resultsCount.textContent = 'عرض ' + visible + ' من ' + appCards.length + ' تطبيقاً';
+        resultsCount.textContent = 'عرض ' + totalVisible + ' من ' + catalog.length;
       }
-      if (emptyState) {
-        emptyState.classList.toggle('visible', visible === 0);
+      if (globalEmpty) {
+        globalEmpty.classList.toggle('visible', totalVisible === 0);
       }
     }
 
@@ -100,19 +311,212 @@
       btn.addEventListener('click', function () {
         filterButtons.forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
-        activeCategory = btn.getAttribute('data-category') || 'all';
+        activeFilter = btn.getAttribute('data-filter') || 'all';
         applyFilter();
+        const firstVisible = document.getElementById('websites');
+        if (firstVisible && activeFilter !== 'all') {
+          const rect = firstVisible.getBoundingClientRect();
+          if (rect.top < 0 || rect.top > window.innerHeight * 0.7) {
+            const targetSec = ['websites', 'free', 'commercial'].find(function (k) {
+              return sections[k] && sections[k].style.display !== 'none';
+            });
+            if (targetSec && sections[targetSec]) {
+              sections[targetSec].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        }
       });
     });
 
     if (searchInput) {
       searchInput.addEventListener('input', applyFilter);
     }
+    if (searchClear && searchInput) {
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        applyFilter();
+        searchInput.focus();
+      });
+    }
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener('click', function () {
+        if (searchInput) searchInput.value = '';
+        activeFilter = 'all';
+        filterButtons.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+        });
+        applyFilter();
+      });
+    }
 
     applyFilter();
+
+    // 4. Encyclopedic Details Modal
+    const modalBackdrop = document.getElementById('encyclopediaModal');
+    const modalContent = document.getElementById('encyclopediaModalContent');
+    const modalClose = document.getElementById('encyclopediaModalClose');
+
+    function closeModal() {
+      if (!modalBackdrop) return;
+      modalBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function openModal(itemId) {
+      if (!modalBackdrop || !modalContent) return;
+      const item = catalog.find(function (i) { return i.id === itemId; });
+      if (!item) return;
+
+      const featuresHtml = (item.features || [])
+        .map(function (f) {
+          return '<li><span class="check-dot" aria-hidden="true">✓</span><span>' + escapeHtml(f) + '</span></li>';
+        })
+        .join('');
+
+      const modesHtml = (item.runModes || [])
+        .map(function (m) { return '<span class="mode-chip">' + escapeHtml(m) + '</span>'; })
+        .join('');
+
+      const commercialNote = item.section === 'commercial'
+        ? '<div class="section-notice" style="margin-top:16px;margin-bottom:0;"><div><strong>سياسة الحماية والتفعيل:</strong> هذه نسخة تجارية/رقابية محمية. لا تُنشر ملفات <code>.aab</code> أو الحزم الكاملة المدفوعة للعامة؛ تتوفر النسخة الكاملة وكود التفعيل عند الطلب (أونلاين أو أوفلاين USB).</div></div>'
+        : '';
+
+      modalContent.innerHTML =
+        '<div class="ency-modal-head">' +
+          '<img class="ency-modal-icon" src="' + escapeHtml(item.icon) + '" alt="أيقونة ' + escapeHtml(item.name) + '" width="74" height="74">' +
+          '<div>' +
+            '<h3 class="ency-modal-title" id="encyModalTitle">' + escapeHtml(item.name) + '</h3>' +
+            '<div class="ency-modal-en">' + escapeHtml(item.englishName) + '</div>' +
+            '<div class="app-status-row">' +
+              '<span class="status-pill ' + escapeHtml(item.statusType) + '">' + escapeHtml(item.statusLabel) + '</span>' +
+              '<span class="cat-tag">' + escapeHtml(item.category) + '</span>' +
+              '<span class="ver-tag">' + escapeHtml(item.version) + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ency-modal-section">' +
+          '<h4>نبذة موسوعية</h4>' +
+          '<p class="ency-modal-desc">' + escapeHtml(item.fullDesc) + '</p>' +
+        '</div>' +
+        '<div class="ency-modal-section">' +
+          '<h4>أهم الإمكانيات والمزايا</h4>' +
+          '<ul class="ency-modal-features">' + featuresHtml + '</ul>' +
+        '</div>' +
+        '<div class="ency-modal-section">' +
+          '<h4>طريقة التشغيل وحالة النشر</h4>' +
+          '<div class="run-modes-row" style="margin-bottom:6px;">' + modesHtml + '</div>' +
+          '<p class="ency-modal-desc" style="font-size:0.88rem;">الحالة الحالية: <strong>' + escapeHtml(item.statusLabel) + '</strong>' + (item.trackBadge ? ' — ' + escapeHtml(item.trackBadge) : '') + '</p>' +
+        '</div>' +
+        commercialNote +
+        '<div class="ency-modal-actions">' + buildActionsHtml(item, true) + '</div>';
+
+      modalBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Event delegation for modals & commercial order buttons
+    document.addEventListener('click', function (e) {
+      const modalTrigger = e.target.closest('[data-open-modal]');
+      if (modalTrigger) {
+        openModal(modalTrigger.getAttribute('data-open-modal'));
+        return;
+      }
+
+      const orderTrigger = e.target.closest('[data-order-app]');
+      if (orderTrigger) {
+        const appName = orderTrigger.getAttribute('data-order-app');
+        closeModal();
+        if (orderAppSelect && appName) {
+          orderAppSelect.value = appName;
+        }
+        const orderSection = document.getElementById('contact-order');
+        if (orderSection) {
+          orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const nameInput = document.getElementById('orderClientName');
+          if (nameInput) setTimeout(function () { nameInput.focus(); }, 450);
+        }
+      }
+    });
+
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener('click', function (e) {
+        if (e.target === modalBackdrop) closeModal();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalBackdrop && modalBackdrop.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    // 5. Smart Order Form (Pre-fill via ?app=... + Mailto + Copy Formatted Message)
+    const orderForm = document.getElementById('orderForm');
+    const copyOrderBtn = document.getElementById('copyOrderMsgBtn');
+    const orderFeedback = document.getElementById('orderFeedback');
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedApp = params.get('app');
+    if (requestedApp && orderAppSelect) {
+      const match = catalog.find(function (i) {
+        return i.id === requestedApp || i.name === requestedApp;
+      });
+      if (match) {
+        orderAppSelect.value = match.name;
+      }
+    }
+
+    function composeOrderMessage() {
+      const appVal = document.getElementById('orderAppSelect')?.value || '';
+      const modeVal = document.getElementById('orderModeSelect')?.value || '';
+      const clientVal = document.getElementById('orderClientName')?.value.trim() || 'عميل جديد';
+      const contactVal = document.getElementById('orderClientContact')?.value.trim() || 'غير محدد';
+      const notesVal = document.getElementById('orderNotes')?.value.trim() || 'لا توجد ملاحظات إضافية';
+
+      return [
+        'طلب نسخة كاملة / كود تفعيل — منظومة أبو الخير للتقنية',
+        '----------------------------------------',
+        'النظام / التطبيق المطلوب: ' + appVal,
+        'طريقة التسليم والتشغيل: ' + modeVal,
+        'الاسم / الجهة: ' + clientVal,
+        'وسيلة التواصل المفضلة: ' + contactVal,
+        'تفاصيل وملاحظات إضافية: ' + notesVal,
+        'المصدر: https://abuelkher3344-del.github.io/'
+      ].join('\n');
+    }
+
+    if (orderForm) {
+      orderForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const appVal = document.getElementById('orderAppSelect')?.value || 'نظام تجاري';
+        const body = composeOrderMessage();
+        const email = (window.ABUELKHER_CONTACT && window.ABUELKHER_CONTACT.email) || 'abuelkher3344@gmail.com';
+        const subject = 'طلب نسخة / تفعيل: ' + appVal;
+        window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        if (orderFeedback) {
+          orderFeedback.textContent = 'تم تجهيز رسالة الطلب وفتح تطبيق البريد الرسمي للإرسال إلى ' + email + ' ✓';
+        }
+      });
+    }
+
+    if (copyOrderBtn) {
+      copyOrderBtn.addEventListener('click', async function () {
+        const msg = composeOrderMessage();
+        try {
+          await navigator.clipboard.writeText(msg);
+          if (orderFeedback) {
+            orderFeedback.textContent = 'تم نسخ رسالة الطلب المنسّقة ✓ يمكنك لصقها وإرسالها عبر واتساب أو خمسات أو كفيل أو البريد.';
+          }
+        } catch (err) {
+          if (orderFeedback) {
+            orderFeedback.textContent = 'تعذر النسخ التلقائي — يرجى استخدام زر إرسال الطلب عبر البريد الرسمي.';
+          }
+        }
+      });
+    }
   }
 
-  // 4. Interactive Screenshot Lightbox (App Detail Pages)
+  // 6. Interactive Screenshot Lightbox (App Detail Pages)
   const thumbs = Array.from(document.querySelectorAll('.shot-thumb img'));
   if (thumbs.length > 0) {
     const lightbox = document.createElement('div');
@@ -165,7 +569,7 @@
     });
   }
 
-  // 5. Copy Link / Share Button
+  // 7. Copy Link / Share Button (App Detail Pages)
   const shareBtn = document.getElementById('shareAppBtn');
   if (shareBtn) {
     shareBtn.addEventListener('click', async function () {
