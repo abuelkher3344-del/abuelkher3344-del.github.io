@@ -302,6 +302,13 @@
           } else {
             btns.push('<span class="btn btn-disabled">قريباً — قيد التجهيز</span>');
           }
+          if (item.appUrl) {
+            btns.push(
+              '<a class="btn btn-secondary" href="' + escapeHtml(item.appUrl) + '" target="_blank" rel="noopener noreferrer">' +
+                ICONS.external + ' ' + escapeHtml(item.appLabel || 'فتح التطبيق المستقل') +
+              '</a>'
+            );
+          }
         }
         return btns.join('');
       }
@@ -380,6 +387,13 @@
           );
         } else {
           btns.push('<span class="btn btn-disabled btn-sm">قريباً — قيد التجهيز</span>');
+        }
+        if (item.appUrl) {
+          btns.push(
+            '<a class="btn btn-secondary btn-sm" href="' + escapeHtml(item.appUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              ICONS.external + ' ' + escapeHtml(item.appLabel || 'فتح التطبيق المستقل') +
+            '</a>'
+          );
         }
         btns.push(
           '<button class="btn btn-secondary btn-sm" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
