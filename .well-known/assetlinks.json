@@ -329,5 +329,41 @@
         "1D:AF:BD:7A:3E:23:0C:A5:DA:5F:71:83:B2:A1:88:41:94:94:BA:B5:09:50:32:2B:34:77:C1:72:7B:2F:B6:C8"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.abuelkher3344_del.bunyanerp",
+      "sha256_cert_fingerprints": [
+        "2A:4F:9A:DB:F4:78:FE:EF:BA:4F:13:34:F1:B6:CA:44:91:A8:C0:B4:A9:15:99:0E:06:37:80:EF:8B:C1:4B:C6"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.abuelkher3344_del.invoicequotepro",
+      "sha256_cert_fingerprints": [
+        "20:70:0D:4A:1A:81:3E:F0:FF:9B:6A:2B:0E:CE:6D:5F:03:72:20:9A:E5:AB:A9:EC:7F:D3:5A:0E:C1:98:D1:DE"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.abuelkher3344_del.storepricingpro",
+      "sha256_cert_fingerprints": [
+        "66:33:3C:76:2F:44:92:B0:85:D1:C7:2E:60:14:3F:7B:E4:2C:70:57:41:45:16:73:50:71:F4:7F:A9:1A:C5:21"
+      ]
+    }
   }
 ]
