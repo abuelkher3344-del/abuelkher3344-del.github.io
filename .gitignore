@@ -25,3 +25,10 @@ node_modules/
 Thumbs.db
 *.log
 *.bak
+
+# Added security isolation rules (never commit signing keys, binaries, or local configs)
+signing-info.txt
+المفاتيح_والتحديثات.txt
+*.local.json
+.env*
+*signing*secret*
