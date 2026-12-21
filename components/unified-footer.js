@@ -86,6 +86,7 @@
               '<li><a href="https://abuelkher3344-del.github.io/contracts-builder-pro/">صانع العقود والنماذج الرسمية</a></li>' +
               '<li><a href="https://abuelkher3344-del.github.io/construction-calculator-pro/">حاسبات البناء والتشطيب</a></li>' +
               '<li><a href="https://abuelkher3344-del.github.io/mirath-zakat-calc/">حاسبة المواريث والزكاة والحقوق الشرعية</a></li>' +
+              '<li><a href="https://abuelkher3344-del.github.io/mirath-zakat-app/">تطبيق المواريث والزكاة برو (المستقل)</a></li>' +
               '<li><a href="https://abuelkher3344-del.github.io/ayat-studio/">آيات ستوديو — استوديو التصميم القرآني</a></li>' +
               '<li><a href="mailto:abuelkher3344@gmail.com">abuelkher3344@gmail.com</a></li>' +
             '</ul>' +
