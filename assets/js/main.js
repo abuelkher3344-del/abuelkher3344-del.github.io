@@ -314,6 +314,14 @@
       }
 
       // تخطيط البطاقات المضغوط والمتناسق بدون قص النصوص
+      function detailBtnHtml(extraClass) {
+        const cls = 'btn btn-secondary btn-sm' + (extraClass ? ' ' + extraClass : '');
+        if (item.detailUrl) {
+          return '<a class="' + cls + '" href="' + escapeHtml(item.detailUrl) + '">' + ICONS.info + ' تفاصيل وإمكانيات</a>';
+        }
+        return '<button class="' + cls + '" type="button" data-open-modal="' + escapeHtml(item.id) + '">' + ICONS.info + ' تفاصيل وإمكانيات</button>';
+      }
+
       if (item.section === 'commercial') {
         if (item.demoUrl) {
           btns.push(
@@ -321,22 +329,14 @@
               ICONS.external + ' معاينة / تجربة Demo' +
             '</a>'
           );
-          btns.push(
-            '<button class="btn btn-secondary btn-sm" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
-              ICONS.info + ' تفاصيل وإمكانيات' +
-            '</button>'
-          );
+          btns.push(detailBtnHtml(''));
           btns.push(
             '<button class="btn btn-commercial btn-sm full-width" type="button" data-order-app="' + escapeHtml(item.name) + '">' +
               ICONS.cart + ' اطلب النسخة الكاملة / كود التفعيل' +
             '</button>'
           );
         } else {
-          btns.push(
-            '<button class="btn btn-secondary btn-sm" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
-              ICONS.info + ' تفاصيل وإمكانيات' +
-            '</button>'
-          );
+          btns.push(detailBtnHtml(''));
           btns.push(
             '<button class="btn btn-commercial btn-sm" type="button" data-order-app="' + escapeHtml(item.name) + '">' +
               ICONS.cart + ' اطلب النسخة الكاملة / كود التفعيل' +
@@ -355,28 +355,16 @@
               ICONS.external + ' ' + escapeHtml(item.webLabel || 'معاينة / فتح مباشر') +
             '</a>'
           );
-          btns.push(
-            '<button class="btn btn-secondary btn-sm full-width btn-detail-subtle" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
-              ICONS.info + ' تفاصيل وإمكانيات' +
-            '</button>'
-          );
+          btns.push(detailBtnHtml('full-width btn-detail-subtle'));
         } else if (item.webUrl) {
           btns.push(
             '<a class="btn btn-primary btn-sm" href="' + escapeHtml(item.webUrl) + '" target="_blank" rel="noopener noreferrer">' +
               ICONS.external + ' ' + escapeHtml(item.webLabel || 'معاينة / فتح مباشر') +
             '</a>'
           );
-          btns.push(
-            '<button class="btn btn-secondary btn-sm" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
-              ICONS.info + ' تفاصيل وإمكانيات' +
-            '</button>'
-          );
+          btns.push(detailBtnHtml(''));
         } else {
-          btns.push(
-            '<button class="btn btn-secondary btn-sm full-width" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
-              ICONS.info + ' تفاصيل وإمكانيات' +
-            '</button>'
-          );
+          btns.push(detailBtnHtml('full-width'));
         }
       } else {
         if (item.webUrl) {
@@ -395,11 +383,7 @@
             '</a>'
           );
         }
-        btns.push(
-          '<button class="btn btn-secondary btn-sm" type="button" data-open-modal="' + escapeHtml(item.id) + '">' +
-            ICONS.info + ' تفاصيل وإمكانيات' +
-          '</button>'
-        );
+        btns.push(detailBtnHtml(''));
       }
 
       return btns.join('');

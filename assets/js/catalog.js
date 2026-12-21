@@ -41,6 +41,7 @@ window.ABUELKHER_CATALOG = [
       'خريطة موقع SEO مستقلة ومربوطة ببوابة أبو الخير للتقنية.'
     ],
     runModes: ['ويب', 'أونلاين'],
+    detailUrl: 'apps/fast-safe-moving-sa.html',
     webUrl: 'https://abuelkher3344-del.github.io/fast-safe-moving-sa/',
     webLabel: 'زيارة الموقع'
   },
@@ -65,6 +66,7 @@ window.ABUELKHER_CATALOG = [
       'شيك-ليست المراجعة الذكية قبل PDF + مفكرة الأقساط وانتهاء العقود + 4 خطوط طباعة عربية ووضع ليلي/نهاري.'
     ],
     runModes: ['تطبيق PWA', 'ويب', 'موبايل', 'أوفلاين'],
+    detailUrl: 'apps/contracts-builder-pro.html',
     webUrl: 'https://abuelkher3344-del.github.io/contracts-builder-pro/',
     webLabel: 'فتح الموقع والنماذج',
     appUrl: 'https://abuelkher3344-del.github.io/contracts-builder-app/',
@@ -91,6 +93,7 @@ window.ABUELKHER_CATALOG = [
       'أدوات المقاول أوفلاين: مشاريع متعددة، دفعات واستخلاصات المقاول، مقارنة عروض الأسعار، وتصدير PDF وواتساب.'
     ],
     runModes: ['تطبيق PWA', 'ويب', 'موبايل', 'أوفلاين'],
+    detailUrl: 'apps/construction-calculator-pro.html',
     webUrl: 'https://abuelkher3344-del.github.io/construction-calculator-pro/',
     webLabel: 'فتح الموقع والحاسبات',
     appUrl: 'https://abuelkher3344-del.github.io/construction-calculator-app/',
@@ -117,6 +120,7 @@ window.ABUELKHER_CATALOG = [
       'صانع مسودة الوصية للطباعة PDF والواتساب، وزر تصوير وصية/مستند بالكاميرا مع حفظ محلي آمن.'
     ],
     runModes: ['ويب', 'أونلاين', 'حفظ محلي'],
+    detailUrl: 'apps/mirath-zakat-calc.html',
     webUrl: 'https://abuelkher3344-del.github.io/mirath-zakat-calc/',
     webLabel: 'فتح الحاسبة مباشرة'
   },
@@ -141,6 +145,7 @@ window.ABUELKHER_CATALOG = [
       '20 قارئاً مصرياً وسعودياً + زر «ترشيح القارئ حسب المود» + 84+ خلفية مصنّفة + صور مصغرة ونشر تلقائي + علامة مائية مقفلة برمجياً.'
     ],
     runModes: ['ويب كامل', 'موبايل PWA', 'كمبيوتر', 'أوفلاين'],
+    detailUrl: 'apps/ayat-studio.html',
     webUrl: 'https://abuelkher3344-del.github.io/ayat-studio/',
     webLabel: 'فتح الموقع والاستوديو'
   },
@@ -601,6 +606,7 @@ window.ABUELKHER_CATALOG = [
       'نسخة PWA قابلة للتثبيت وجاري تجهيز حزمة أندرويد للمتجر.'
     ],
     runModes: ['ويب', 'أونلاين', 'أندرويد قريباً'],
+    detailUrl: 'apps/cinema-al-kayan.html',
     webUrl: 'https://abuelkher3344-del.github.io/cinema-al-kayan/',
     webLabel: 'معاينة / فتح مباشر'
   },
@@ -627,6 +633,7 @@ window.ABUELKHER_CATALOG = [
       'عروض أسعار تتحول لفاتورة بضغطة زر، كتالوج مخزون بالباركود، مشتريات وخزينة ومبدّل ثيم وحقول اختيارية قبل الطباعة.'
     ],
     runModes: ['ويب', 'أونلاين', 'أوفلاين USB', 'موبايل PWA'],
+    detailUrl: 'apps/bunyan-erp.html',
     demoUrl: 'https://abuelkher3344-del.github.io/bunyan-erp/demo/',
     orderable: true
   },
@@ -676,6 +683,7 @@ window.ABUELKHER_CATALOG = [
       'متاح للطلب كنسخة ويب مفعّلة أو نسخة أوفلاين USB للكمبيوتر والموبايل.'
     ],
     runModes: ['ويب', 'أونلاين', 'أوفلاين USB'],
+    detailUrl: 'apps/invoice-quote-pro.html',
     demoUrl: 'https://abuelkher3344-del.github.io/invoice-quote-pro/demo.html',
     orderable: true
   },
@@ -700,6 +708,7 @@ window.ABUELKHER_CATALOG = [
       'متاح كنسخة تجارية أونلاين أو نسخة أوفلاين مستقلة على USB.'
     ],
     runModes: ['ويب', 'أونلاين', 'أوفلاين USB'],
+    detailUrl: 'apps/store-pricing-pro.html',
     demoUrl: 'https://abuelkher3344-del.github.io/store-pricing-pro/demo.html',
     orderable: true
   },
@@ -724,6 +733,7 @@ window.ABUELKHER_CATALOG = [
       'تطبيق ويب تقدمي PWA وجاري تجهيز نسخة أندرويد للمتجر.'
     ],
     runModes: ['ويب', 'أونلاين', 'أندرويد قريباً'],
+    detailUrl: 'apps/mujamma-al-minasat.html',
     demoUrl: 'https://abuelkher3344-del.github.io/mujamma-al-minasat/',
     orderable: true
   },
@@ -773,6 +783,7 @@ window.ABUELKHER_CATALOG = [
       'قابل للتخصيص والتسليم أونلاين أو كنسخة أوفلاين USB.'
     ],
     runModes: ['ويب', 'أوفلاين USB'],
+    detailUrl: 'apps/bayan.html',
     orderable: true
   },
   {
@@ -796,6 +807,7 @@ window.ABUELKHER_CATALOG = [
       'حزمة أندرويد مهيأة وجاري التجهيز للإطلاق الرسمي وطلبات النسخ.'
     ],
     runModes: ['أندرويد', 'ويب', 'أونلاين'],
+    detailUrl: 'apps/medical-plus-pro.html',
     demoUrl: 'https://abuelkher3344-del.github.io/medical-plus-pro/',
     orderable: true
   },
@@ -820,6 +832,7 @@ window.ABUELKHER_CATALOG = [
       'مهيأ للتشغيل السحابي وللنشر على Google Play (تتوفر نسخ مخصصة للعيادات).'
     ],
     runModes: ['أندرويد', 'ويب', 'أونلاين'],
+    detailUrl: 'apps/egypt-clinic-booking.html',
     demoUrl: 'https://abuelkher3344-del.github.io/egypt-clinic-booking/',
     orderable: true
   },
@@ -844,6 +857,7 @@ window.ABUELKHER_CATALOG = [
       'جاهز كمنصة ويب وتطبيق أندرويد TWA ومتاح للطلب والتخصيص.'
     ],
     runModes: ['أندرويد', 'ويب', 'أونلاين'],
+    detailUrl: 'apps/workconnect-platform.html',
     demoUrl: 'https://abuelkher3344-del.github.io/workconnect-platform/',
     orderable: true
   }

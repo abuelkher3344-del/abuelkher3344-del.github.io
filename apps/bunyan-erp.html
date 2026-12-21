@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بُنيان الإداري والمحاسبي (Bunyan ERP) — شرح تفصيلي ومزايا | أبو الخير للتقنية</title>
+  <meta name="description" content="نظام ERP متكامل بعزل صارم بين العملاء (Multi-Tenant) للفواتير الضريبية وعروض الأسعار والمخزون والخزينة — وضع نهاري رايق وليلي زمردي هادئ. — ملخص تنفيذي، جميع المزايا، خطوات الاستخدام، مقارنة أوضاع التشغيل، وأسئلة شائعة من أبو الخير للتقنية.">
+  <meta name="author" content="محمود أبو الخير — أبو الخير للتقنية | Abu Elkher Tech">
+  <meta name="theme-color" content="#091315">
+  <link rel="canonical" href="https://abuelkher3344-del.github.io/apps/bunyan-erp.html">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="أبو الخير للتقنية | Abu Elkher Tech">
+  <meta property="og:title" content="بُنيان الإداري والمحاسبي (Bunyan ERP) — شرح تفصيلي ومزايا | أبو الخير للتقنية">
+  <meta property="og:description" content="نظام ERP متكامل بعزل صارم بين العملاء (Multi-Tenant) للفواتير الضريبية وعروض الأسعار والمخزون والخزينة — وضع نهاري رايق وليلي زمردي هادئ. — ملخص تنفيذي، جميع المزايا، خطوات الاستخدام، مقارنة أوضاع التشغيل، وأسئلة شائعة من أبو الخير للتقنية.">
+  <meta property="og:url" content="https://abuelkher3344-del.github.io/apps/bunyan-erp.html">
+  <meta property="og:image" content="https://abuelkher3344-del.github.io/assets/brand/og-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="بُنيان الإداري والمحاسبي (Bunyan ERP) — شرح تفصيلي ومزايا | أبو الخير للتقنية">
+  <meta name="twitter:description" content="نظام ERP متكامل بعزل صارم بين العملاء (Multi-Tenant) للفواتير الضريبية وعروض الأسعار والمخزون والخزينة — وضع نهاري رايق وليلي زمردي هادئ. — ملخص تنفيذي، جميع المزايا، خطوات الاستخدام، مقارنة أوضاع التشغيل، وأسئلة شائعة من أبو الخير للتقنية.">
+  <meta name="twitter:image" content="https://abuelkher3344-del.github.io/assets/brand/og-banner.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"بُنيان الإداري والمحاسبي","alternateName":"Bunyan ERP","applicationCategory":"أنظمة محاسبية وإدارية (ERP)","operatingSystem":"ويب, أونلاين, أوفلاين USB, موبايل PWA","softwareVersion":"3.1.0","description":"نظام ERP متكامل بعزل صارم بين العملاء (Multi-Tenant) للفواتير الضريبية وعروض الأسعار والمخزون والخزينة — وضع نهاري رايق وليلي زمردي هادئ.","url":"https://abuelkher3344-del.github.io/apps/bunyan-erp.html","author":{"@type":"Person","name":"محمود أبو الخير","email":"mailto:abuelkher3344@gmail.com"},"publisher":{"@type":"Organization","name":"أبو الخير للتقنية | Abu Elkher Tech","url":"https://abuelkher3344-del.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://abuelkher3344-del.github.io/"},{"@type":"ListItem","position":2,"name":"الأنظمة التجارية والرقابية","item":"https://abuelkher3344-del.github.io/#commercial-apps"},{"@type":"ListItem","position":3,"name":"بُنيان الإداري والمحاسبي","item":"https://abuelkher3344-del.github.io/apps/bunyan-erp.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل يدعم النظام الفاتورة الضريبية مع ZATCA QR؟","acceptedAnswer":{"@type":"Answer","text":"نعم، يدعم توليد رمز ZATCA TLV QR مع فاتورة ضريبية ومبسطة من 9 أعمدة وتفقيط عربي."}},{"@type":"Question","name":"ما معنى العزل الصارم بين العملاء (Multi-Tenant)؟","acceptedAnswer":{"@type":"Answer","text":"يُحفظ كل عميل أو منشأة في نطاق معزول تماماً داخل IndexedDB وlocalStorage والنسخ الاحتياطية لمنع أي تداخل بيانات."}},{"@type":"Question","name":"هل تتوفر نسخة أوفلاين بدون اشتراك سحابي؟","acceptedAnswer":{"@type":"Answer","text":"نعم، يمكن طلب نسخة أوفلاين محمولة (USB Portable) تعمل محلياً على جهازك."}},{"@type":"Question","name":"كيف أطلب النسخة الكاملة أو عرض سعر للتخصيص؟","acceptedAnswer":{"@type":"Answer","text":"اضغط زر «اطلب النسخة الكاملة / كود التفعيل» للانتقال مباشرة إلى نموذج الطلب الرسمي بالبوابة."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand-link" href="../index.html" aria-label="أبو الخير للتقنية | Abu Elkher Tech">
+      <img class="brand-logo" src="../assets/brand/logo.svg" alt="شعار أبو الخير للتقنية | Abu Elkher Tech" width="40" height="40">
+      <div class="brand-text">
+        <span class="brand-ar">أبو الخير للتقنية</span>
+        <span class="brand-en">Abu Elkher Tech</span>
+      </div>
+    </a>
+
+    <nav aria-label="القائمة الرئيسية">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#websites">المواقع والأدوات</a></li>
+        <li><a href="../index.html#free-apps">المجاني</a></li>
+        <li><a href="../index.html#commercial-apps" class="active">التجاري</a></li>
+        <li><a href="../about.html">من نحن</a></li>
+        <li><a href="../contact.html">اتصل بنا</a></li>
+        <li class="nav-contact-mobile"><a href="../privacy-policy.html">سياسة الخصوصية</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل مظهر الألوان"></button>
+      <a class="btn btn-primary btn-sm nav-contact-desktop" href="../contact.html">تواصل معنا</a>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="مسار التنقل">
+    <a href="../index.html">الرئيسية</a>
+    <span>/</span>
+    <a href="../index.html#commercial-apps">الأنظمة التجارية والرقابية</a>
+    <span>/</span>
+    <span>بُنيان الإداري والمحاسبي</span>
+  </nav>
+
+  <section class="app-hero-box">
+    <div class="app-hero-top">
+      <img class="app-hero-icon" src="../assets/apps/bunyan-erp/icon.svg" alt="أيقونة بُنيان الإداري والمحاسبي" width="96" height="96">
+      <div class="app-hero-info">
+        <h1>بُنيان الإداري والمحاسبي</h1>
+        <p class="app-hero-tagline">نظام ERP متكامل بعزل صارم بين العملاء (Multi-Tenant) للفواتير الضريبية وعروض الأسعار والمخزون والخزينة — وضع نهاري رايق وليلي زمردي هادئ.</p>
+        <div class="badges-row">
+          <span class="info-pill emerald">أنظمة محاسبية وإدارية (ERP)</span>
+          <span class="info-pill">3.1.0</span>
+          <span class="info-pill gold">نسخة تجارية / طلب تفعيل</span>
+          <span class="info-pill">ويب</span><span class="info-pill">أونلاين</span><span class="info-pill">أوفلاين USB</span><span class="info-pill">موبايل PWA</span>
+        </div>
+        <div class="download-actions">
+          <a class="btn btn-secondary" href="https://abuelkher3344-del.github.io/bunyan-erp/demo/" target="_blank" rel="noopener noreferrer">معاينة / تجربة Demo ↗</a>
+          <a class="btn btn-commercial" href="../index.html?app=bunyan-erp#contact-order">اطلب النسخة الكاملة / كود التفعيل</a>
+          <a class="btn btn-secondary" href="../index.html#commercial-apps">← العودة إلى القسم</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="akt-ad-slot no-print" aria-label="مساحة إعلانية" data-ad-site="portalDetail" data-ad-slot="header" data-ads-active="false">
+  <span class="akt-ad-slot-label">إعلان | ADVERTISEMENT</span>
+  <div class="akt-ad-slot-inner"></div>
+</aside>
+
+  <div class="detail-layout">
+    <div>
+      <section class="detail-card">
+        <h2>الملخص التنفيذي</h2>
+        <p>«بُنيان الإداري والمحاسبي — Bunyan ERP v3.1.0» نظام إدارة موارد مؤسسات (ERP) عربي متكامل مصمم للشركات والمتاجر والمقاولات والأنشطة المتعددة، مع ميزة حاسمة هي العزل الصارم بين العملاء (Multi-Tenant Isolation) في قواعد البيانات المحلية والنسخ الاحتياطية.</p>
+        <p>يوفر النظام فواتير ضريبية ومبسطة من 9 أعمدة مع رمز ZATCA QR والتفقيط العربي، عروض أسعار تتحول لفاتورة بضغطة زر، كتالوج مخزون بالباركود، مشتريات وخزينة، وضع نهاري عاجي رايق وليلي زمردي هادئ، مع دعم الطباعة النظيفة A4/PDF.</p>
+      </section>
+
+      <section class="detail-card">
+        <h2>جميع المزايا والإمكانيات</h2>
+        <ul class="features-list">
+          <li><span class="check-dot" aria-hidden="true">✓</span><span>عزل صارم متعدد العملاء (Multi-Tenant) في IndexedDB وlocalStorage والنسخ الاحتياطية مع مسح تلقائي للذاكرة المؤقتة عند التبديل.</span></li>
+          <li><span class="check-dot" aria-hidden="true">✓</span><span>هوية بصرية مريحة: وضع نهاري عاجي/نباتي رايق ووضع ليلي أخضر زمردي هادئ بدون أي بياض فاقع.</span></li>
+          <li><span class="check-dot" aria-hidden="true">✓</span><span>فاتورة ضريبية ومبسطة 9 أعمدة مع ZATCA QR وتفقيط عربي وثيمات طباعة (كلاسيكي أخضر / رسمي نظيف) وتصدير A4 PDF متوافق مع Chrome وFirefox.</span></li>
+          <li><span class="check-dot" aria-hidden="true">✓</span><span>عروض أسعار تتحول لفاتورة بضغطة زر، كتالوج مخزون بالباركود، مشتريات وخزينة ومبدّل ثيم وحقول اختيارية قبل الطباعة.</span></li>
+        </ul>
+      </section>
+
+      <section class="detail-card">
+        <h2>خطوات الاستخدام خطوة بخطوة</h2>
+        <ol class="steps-list">
+          <li><span class="step-num">1</span><div class="step-body"><h4>جرّب النسخة الاستعراضية (Demo)</h4><p>افتح رابط المعاينة لاستكشاف واجهة إنشاء الفاتورة من 3 بطاقات متماسكة ونظام الثيمين الهادئين.</p></div></li>
+          <li><span class="step-num">2</span><div class="step-body"><h4>أضف بيانات المنشأة والأصناف</h4><p>جهّز بيانات الشركة والرقم الضريبي والشعار وأصناف المخزون بالباركود.</p></div></li>
+          <li><span class="step-num">3</span><div class="step-body"><h4>أصدر الفواتير وعروض الأسعار</h4><p>حوّل عرض السعر إلى فاتورة ضريبية مع ZATCA QR وتفقيط عربي فوري وتصدير PDF متوافق مع Chrome وFirefox.</p></div></li>
+          <li><span class="step-num">4</span><div class="step-body"><h4>اطلب النسخة الكاملة أو الأوفلاين USB</h4><p>تواصل عبر نموذج الطلب الرسمي في البوابة لاختيار نسخة أونلاين مفعّلة أو نسخة أوفلاين محمولة (USB Portable).</p></div></li>
+        </ol>
+      </section>
+
+      <aside class="akt-ad-slot no-print" aria-label="مساحة إعلانية" data-ad-site="portalDetail" data-ad-slot="inContent" data-ads-active="false">
+  <span class="akt-ad-slot-label">إعلان | ADVERTISEMENT</span>
+  <div class="akt-ad-slot-inner"></div>
+</aside>
+
+      <section class="detail-card">
+        <h2>مقارنة أوضاع التشغيل (الويب / PWA / الأندرويد / الأوفلاين)</h2>
+        <p>يوضّح الجدول التالي الفروقات العملية بين أوضاع التشغيل المتاحة لـ «بُنيان الإداري والمحاسبي»:</p>
+        <div class="comparison-table-wrap">
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>وضع التشغيل</th>
+        <th>التوفر</th>
+        <th>أبرز المزايا</th>
+        <th>الأوفلاين</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>نسخة المعاينة (Demo)</strong></td><td>مفتوحة للاستكشاف</td><td>استعراض الشاشات وتجربة سير العمل قبل الطلب</td><td>بيانات محلية تجريبية</td></tr>
+      <tr><td><strong>نسخة الويب / PWA المفعّلة</strong></td><td>ترخيص تجاري رسمي</td><td>تعمل على الجوال والكمبيوتر مع تحديثات وتخصيص</td><td>تدعم العمل أوفلاين</td></tr>
+      <tr><td><strong>أندرويد / أجهزة الكاشير</strong></td><td>عند الطلب والتخصيص</td><td>متوافقة مع التابلت والكمبيوتر وشاشات نقاط البيع</td><td>محلي وسريع</td></tr>
+      <tr><td><strong>نسخة أوفلاين USB</strong></td><td>محمولة ومعزولة</td><td>تعمل بدون إنترنت على جهازك مع نسخ احتياطي معزول</td><td>كامل أوفلاين 100%</td></tr>
+    </tbody>
+  </table>
+</div>
+      </section>
+
+      <section class="detail-card">
+        <h2>الأسئلة الشائعة (FAQ)</h2>
+        <div class="faq-accordion">
+  <details class="faq-item" open>
+    <summary>هل يدعم النظام الفاتورة الضريبية مع ZATCA QR؟</summary>
+    <div class="faq-item-body">نعم، يدعم توليد رمز ZATCA TLV QR مع فاتورة ضريبية ومبسطة من 9 أعمدة وتفقيط عربي.</div>
+  </details>
+  <details class="faq-item">
+    <summary>ما معنى العزل الصارم بين العملاء (Multi-Tenant)؟</summary>
+    <div class="faq-item-body">يُحفظ كل عميل أو منشأة في نطاق معزول تماماً داخل IndexedDB وlocalStorage والنسخ الاحتياطية لمنع أي تداخل بيانات.</div>
+  </details>
+  <details class="faq-item">
+    <summary>هل تتوفر نسخة أوفلاين بدون اشتراك سحابي؟</summary>
+    <div class="faq-item-body">نعم، يمكن طلب نسخة أوفلاين محمولة (USB Portable) تعمل محلياً على جهازك.</div>
+  </details>
+  <details class="faq-item">
+    <summary>كيف أطلب النسخة الكاملة أو عرض سعر للتخصيص؟</summary>
+    <div class="faq-item-body">اضغط زر «اطلب النسخة الكاملة / كود التفعيل» للانتقال مباشرة إلى نموذج الطلب الرسمي بالبوابة.</div>
+  </details>
+</div>
+      </section>
+    </div>
+
+    <aside class="sidebar-card">
+      <h3>بطاقة المشروع التقنية</h3>
+      <div class="spec-list">
+        <div class="spec-item"><span class="spec-label">الاسم العربي</span><span class="spec-value">بُنيان الإداري والمحاسبي</span></div>
+        <div class="spec-item"><span class="spec-label">الاسم الإنجليزي</span><span class="spec-value ltr">Bunyan ERP</span></div>
+        <div class="spec-item"><span class="spec-label">التصنيف</span><span class="spec-value">أنظمة محاسبية وإدارية (ERP)</span></div>
+        <div class="spec-item"><span class="spec-label">الإصدار / الحالة</span><span class="spec-value">3.1.0 — نسخة تجارية / طلب تفعيل</span></div>
+        <div class="spec-item"><span class="spec-label">أوضاع التشغيل</span><span class="spec-value">ويب • أونلاين • أوفلاين USB • موبايل PWA</span></div>
+        <div class="spec-item"><span class="spec-label">المطور</span><span class="spec-value">محمود أبو الخير — أبو الخير للتقنية</span></div>
+        <div class="spec-item"><span class="spec-label">الدعم والتواصل</span><span class="spec-value"><a href="../contact.html" style="color:var(--accent-emerald-light)">صفحة اتصل بنا ↗</a></span></div>
+        <div class="spec-item"><span class="spec-label">الوثائق القانونية</span><span class="spec-value"><a href="../privacy-policy.html" style="color:var(--accent-emerald-light)">الخصوصية</a> • <a href="../terms.html" style="color:var(--accent-emerald-light)">الشروط</a></span></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">روابط داخلية من المنظومة</span>
+        <h2 class="section-title">مشاريع وأدوات ذات صلة</h2>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="../index.html">عرض جميع المشاريع</a>
+    </div>
+    <div class="apps-grid">
+      <article class="app-card">
+    <div class="app-card-head">
+      <a class="app-icon-link" href="fatora-pro.html">
+        <img class="app-icon" src="../assets/apps/fatora-pro/icon.webp" alt="أيقونة فاتورة برو" loading="lazy" width="52" height="52">
+      </a>
+      <div class="app-title-group">
+        <h3 class="app-title"><a href="fatora-pro.html">فاتورة برو</a></h3>
+        <div class="app-meta-row">
+          <span class="cat-tag">فواتير إلكترونية وكاشير POS</span>
+          <span class="ver-tag">1.4.0</span>
+        </div>
+      </div>
+    </div>
+    <p class="app-desc">نظام فواتير إلكترونية ضريبية متوافق مع ZATCA QR، كاشير POS، باركود، طباعة حرارية وA4، وإدارة المخزون أوفلاين.</p>
+    <div class="app-card-actions">
+      <a class="btn btn-primary btn-sm" href="fatora-pro.html">قراءة الشرح الكامل ←</a>
+    </div>
+  </article>
+<article class="app-card">
+    <div class="app-card-head">
+      <a class="app-icon-link" href="invoice-quote-pro.html">
+        <img class="app-icon" src="../assets/apps/invoice-quote-pro/icon.png" alt="أيقونة فاتورتي — مولّد الفواتير وعروض الأسعار" loading="lazy" width="52" height="52">
+      </a>
+      <div class="app-title-group">
+        <h3 class="app-title"><a href="invoice-quote-pro.html">فاتورتي — مولّد الفواتير وعروض الأسعار</a></h3>
+        <div class="app-meta-row">
+          <span class="cat-tag">فواتير وعروض أسعار</span>
+          <span class="ver-tag">1.0.0</span>
+        </div>
+      </div>
+    </div>
+    <p class="app-desc">أداة ويب عربية متكاملة لإصدار الفواتير وعروض الأسعار الاحترافية وطباعة A4/PDF وإدارة العملاء والأصناف أوفلاين.</p>
+    <div class="app-card-actions">
+      <a class="btn btn-primary btn-sm" href="invoice-quote-pro.html">قراءة الشرح الكامل ←</a>
+    </div>
+  </article>
+<article class="app-card">
+    <div class="app-card-head">
+      <a class="app-icon-link" href="store-pricing-pro.html">
+        <img class="app-icon" src="../assets/apps/store-pricing-pro/icon.png" alt="أيقونة تسعير المتاجر" loading="lazy" width="52" height="52">
+      </a>
+      <div class="app-title-group">
+        <h3 class="app-title"><a href="store-pricing-pro.html">تسعير المتاجر</a></h3>
+        <div class="app-meta-row">
+          <span class="cat-tag">أدوات تسعير وأرباح التجارة</span>
+          <span class="ver-tag">1.0.0</span>
+        </div>
+      </div>
+    </div>
+    <p class="app-desc">حاسبة أسعار وأرباح المتاجر الإلكترونية والتقليدية: حساب صافي الربح، هامش العائد، الخصومات، العروض، والضرائب بدقة.</p>
+    <div class="app-card-actions">
+      <a class="btn btn-primary btn-sm" href="store-pricing-pro.html">قراءة الشرح الكامل ←</a>
+    </div>
+  </article>
+    </div>
+  </section>
+
+  <aside class="akt-ad-slot no-print" aria-label="مساحة إعلانية" data-ad-site="portalDetail" data-ad-slot="beforeFooter" data-ads-active="false">
+  <span class="akt-ad-slot-label">إعلان | ADVERTISEMENT</span>
+  <div class="akt-ad-slot-inner"></div>
+</aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-columns">
+      <div class="footer-col">
+        <a class="brand-link" href="../index.html">
+          <img class="brand-logo" src="../assets/brand/logo.svg" alt="شعار أبو الخير للتقنية | Abu Elkher Tech" width="36" height="36">
+          <div class="brand-text">
+            <span class="brand-ar">أبو الخير للتقنية</span>
+            <span class="brand-en">Abu Elkher Tech</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">
+          الموسوعة والبوابة المركزية الرسمية لمنظومة مواقع وتطبيقات وأنظمة <span class="footer-signature">محمود أبو الخير — مطوّر التطبيقات والأنظمة الرقمية</span>.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>أقسام المنظومة</h4>
+        <ul>
+          <li><a href="../index.html#websites">مواقع وأدوات المنظومة</a></li>
+          <li><a href="../index.html#free-apps">المجاني المفتوح (18)</a></li>
+          <li><a href="../index.html#commercial-apps">التجاري والرقابي (10)</a></li>
+          <li><a href="../index.html#guides">الأدلة والمقالات الإرشادية</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>مواقع المنظومة المرتبطة</h4>
+        <ul>
+          <li><a href="https://abuelkher3344-del.github.io/fast-safe-moving-sa/" target="_blank" rel="noopener noreferrer">فاست سيف لنقل العفش</a></li>
+          <li><a href="https://abuelkher3344-del.github.io/contracts-builder-pro/" target="_blank" rel="noopener noreferrer">صانع العقود والنماذج</a></li>
+          <li><a href="https://abuelkher3344-del.github.io/construction-calculator-pro/" target="_blank" rel="noopener noreferrer">حاسبات البناء والتشطيب</a></li>
+          <li><a href="https://abuelkher3344-del.github.io/mirath-zakat-calc/" target="_blank" rel="noopener noreferrer">حاسبة المواريث والزكاة</a></li>
+          <li><a href="https://abuelkher3344-del.github.io/ayat-studio/" target="_blank" rel="noopener noreferrer">آيات ستوديو</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>الصفحات القانونية والتواصل</h4>
+        <ul>
+          <li><a href="../privacy-policy.html">سياسة الخصوصية</a></li>
+          <li><a href="../terms.html">الشروط والأحكام</a></li>
+          <li><a href="../about.html">من نحن</a></li>
+          <li><a href="../contact.html">اتصل بنا</a></li>
+          <li><a href="../sitemap.xml">خريطة الموقع (Sitemap)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 أبو الخير للتقنية | Abu Elkher Tech — جميع الحقوق محفوظة.</p>
+      <p class="footer-signature">محمود أبو الخير — مطوّر التطبيقات والأنظمة الرقمية</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/ads-config.js" defer></script>
+</body>
+</html>
