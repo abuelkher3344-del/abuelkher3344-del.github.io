@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="شعار شركة آل الخير للتسويق العقاري والتشطيبات">
+  <defs>
+    <linearGradient id="akGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6C97A"/>
+      <stop offset="50%" stop-color="#C8A24A"/>
+      <stop offset="100%" stop-color="#9E7B2C"/>
+    </linearGradient>
+    <linearGradient id="akNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#173D61"/>
+      <stop offset="100%" stop-color="#091B2E"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#akNavy)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="none" stroke="url(#akGold)" stroke-width="1.6" stroke-opacity="0.75"/>
+  <!-- Architectural skyline / roof motif -->
+  <path d="M12 31L32 14L52 31" fill="none" stroke="url(#akGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 29V48H45V29" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Inner towers -->
+  <rect x="25" y="34" width="6" height="14" rx="1" fill="url(#akGold)"/>
+  <rect x="33" y="29" width="6" height="19" rx="1" fill="#FFFFFF" fill-opacity="0.92"/>
+  <!-- Windows -->
+  <rect x="34.7" y="32" width="2.6" height="2.4" rx="0.4" fill="#0F2942"/>
+  <rect x="34.7" y="36.5" width="2.6" height="2.4" rx="0.4" fill="#0F2942"/>
+  <rect x="34.7" y="41" width="2.6" height="2.4" rx="0.4" fill="#0F2942"/>
+  <!-- Foundation line -->
+  <line x1="14" y1="49" x2="50" y2="49" stroke="url(#akGold)" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
